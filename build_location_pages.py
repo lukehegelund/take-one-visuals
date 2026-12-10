@@ -149,8 +149,8 @@ def build(p):
   "audience": {{ "@type": "Audience", "audienceType": "Engaged couples" }},
   "offers": [
     {{ "@type": "Offer", "name": "Ceremony", "price": "1000", "priceCurrency": "USD", "description": "Up to 2 hours. Full uncut ceremony video." }},
-    {{ "@type": "Offer", "name": "Ceremony & Reception", "price": "1400", "priceCurrency": "USD", "description": "Up to 5 hours. Highlight film, uncut first dances and speeches, drone." }},
-    {{ "@type": "Offer", "name": "Full Day", "price": "2000", "priceCurrency": "USD", "description": "Up to 10 hours. Getting-ready through last dance, extended highlight film." }}
+    {{ "@type": "Offer", "name": "Ceremony & Reception", "price": "1400", "priceCurrency": "USD", "description": "Up to 5 hours. Full uncut ceremony and vows, a 2 to 5 minute highlight film, and drone when conditions allow." }},
+    {{ "@type": "Offer", "name": "Full Day", "price": "2000", "priceCurrency": "USD", "description": "Up to 10 hours. Full uncut ceremony and vows, a 3 to 7 minute highlight film, and drone when conditions allow." }}
   ]
 }}
 </script>
@@ -371,10 +371,10 @@ PRICING_BLOCK = """    <h2>What a wedding film costs</h2>
     <p>Three packages, no hidden line items. Every one is filmed and edited by me — you are not handing your day to an associate shooter you have never met.</p>
     <ul>
       <li><strong>Ceremony — $1,000.</strong> Up to 2 hours. The full ceremony, uncut, with clean audio from the vows.</li>
-      <li><strong>Ceremony &amp; Reception — $1,400.</strong> Up to 5 hours. A 2–5 minute highlight film, first dances and speeches uncut, drone when weather allows.</li>
-      <li><strong>Full Day — $2,000.</strong> Up to 10 hours. Getting ready through the last dance, plus a 5–10 minute film.</li>
-      <li><strong>Raw footage — add $200.</strong> Every unedited clip from the day.</li>
-    </ul>"""
+      <li><strong>Ceremony &amp; Reception — $1,400.</strong> Up to 5 hours. Your full ceremony and vows uncut, a 2 to 5 minute highlight film, and drone footage when conditions allow.</li>
+      <li><strong>Full Day — $2,000.</strong> Up to 10 hours. Your full ceremony and vows uncut, a 3 to 7 minute highlight film, and drone footage when conditions allow.</li>
+    </ul>
+    <p>Uncut reception speeches and uncut first dances are optional, at $200 each.</p>"""
 
 SPOKANE = {
     "file": "spokane-wedding-videographer.html",
@@ -407,7 +407,7 @@ SPOKANE = {
 """
     + PRICING_BLOCK
     + """
-    <p><strong>No travel fee anywhere in the Spokane area.</strong> I'm based in Post Falls, about 35 minutes east, and I only charge travel on venues more than two hours out.</p>
+    <p>There's no travel fee for venues within a two-hour drive one way from Post Falls. For venues farther out, I'll include travel in your quote.</p>
 
     <h2>How the work actually goes</h2>
     <ul>
@@ -423,11 +423,11 @@ SPOKANE = {
         ),
         (
             "Do you charge a travel fee for weddings in Spokane?",
-            "No. I'm based in Post Falls, Idaho, roughly 35 minutes from downtown Spokane, and travel is only billed for venues more than a two-hour drive one way.",
+            "No. There's no travel fee for venues within a two-hour drive one way from Post Falls, and downtown is well inside that range. For venues farther out, I'll include travel in your quote.",
         ),
         (
             "How much does a wedding videographer cost in Spokane?",
-            "Take One Visuals packages run $1,000 for ceremony-only coverage up to 2 hours, $1,400 for ceremony and reception up to 5 hours, and $2,000 for full-day coverage up to 10 hours. Raw footage can be added for $200.",
+            "Take One Visuals packages run $1,000 for ceremony-only coverage up to 2 hours, $1,400 for ceremony and reception up to 5 hours, and $2,000 for full-day coverage up to 10 hours.",
         ),
         (
             "How quickly will we get our wedding film?",
@@ -439,7 +439,7 @@ SPOKANE = {
         ),
         (
             "Can we get the ceremony uncut, not just a highlight reel?",
-            "Yes. Every package from Ceremony upward includes the full ceremony uncut with clean vow audio. Reception speeches and first dances come uncut in the Ceremony & Reception and Full Day packages.",
+            "Yes. Every package includes your full ceremony uncut with clean audio from your vows. Uncut reception speeches and first dances are available as separate add-ons.",
         ),
     ],
 }
@@ -480,7 +480,7 @@ CDA = {
 """
     + PRICING_BLOCK
     + """
-    <p><strong>No travel fee anywhere in North Idaho.</strong> Coeur d'Alene, Hayden, Rathdrum, Post Falls and Sandpoint are all inside my home service area. Travel is only billed past a two-hour drive.</p>
+    <p>There's no travel fee for venues within a two-hour drive one way from Post Falls. For venues farther out, I'll include travel in your quote.</p>
 
     <h2>How the work actually goes</h2>
     <ul>
@@ -492,11 +492,11 @@ CDA = {
     "faqs": [
         (
             "Do you charge a travel fee for Coeur d'Alene weddings?",
-            "No. Take One Visuals is based in Post Falls, about twenty minutes from downtown Coeur d'Alene, and all of North Idaho is inside the home service area. Travel is only billed for venues more than a two-hour drive one way.",
+            "No. There's no travel fee for venues within a two-hour drive one way from Post Falls, and downtown is well inside that range. For venues farther out, I'll include travel in your quote.",
         ),
         (
             "How much does a wedding videographer cost in Coeur d'Alene?",
-            "Packages run $1,000 for ceremony-only coverage up to 2 hours, $1,400 for ceremony and reception up to 5 hours, and $2,000 for full-day coverage up to 10 hours. Raw footage can be added for $200.",
+            "Packages run $1,000 for ceremony-only coverage up to 2 hours, $1,400 for ceremony and reception up to 5 hours, and $2,000 for full-day coverage up to 10 hours.",
         ),
         (
             "Can you film a Catholic ceremony at St. Thomas or another parish?",
@@ -512,7 +512,7 @@ CDA = {
         ),
         (
             "Do you cover Hayden, Rathdrum, Post Falls and Sandpoint too?",
-            "Yes. All of them are inside the no-travel-fee service area, along with Spirit Lake, Coeur d'Alene and the surrounding North Idaho communities.",
+            "Yes, I film in those towns, as well as Spirit Lake and the communities around the lake. The same two-hour travel policy applies.",
         ),
     ],
 }
