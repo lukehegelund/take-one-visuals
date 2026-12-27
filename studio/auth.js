@@ -16,7 +16,7 @@ window.tovMembership = async function(){
 
 // Remember only the destination, never passwords or a cached authorization role.
 window.tovDestination = function(role, requested){
- const paths={ '/editor-preview/':['owner','editor'], '/cam-b/':['owner','shooter'] };
+ const paths={ '/studio/heatmap.html':['owner'], '/editor-preview/':['owner','editor'], '/cam-b/':['owner','shooter'] };
  let saved;try{saved=localStorage.getItem('tov-last-workspace');}catch{}
  for(const path of [requested,saved])if(paths[path]?.includes(role))return path;
  return role==='editor'?'/editor-preview/':'/cam-b/';
