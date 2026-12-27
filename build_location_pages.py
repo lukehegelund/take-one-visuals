@@ -312,7 +312,7 @@ def build(p):
       <a href="index.html#about">About</a>
       <a href="index.html#experience">Experience</a>
       <a href="index.html#inquire">Inquire</a>
-      <a href="https://instagram.com/takeonevisuals" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.instagram.com/take.one.visuals/" target="_blank" rel="noopener">Instagram</a>
     </div>
     <div class="footer-nap">
       Based in Post Falls, Idaho &nbsp;·&nbsp;
