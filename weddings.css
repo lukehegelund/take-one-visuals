@@ -74,8 +74,8 @@
   .collection-header { padding-top: 1.5rem; }
   .back-link { margin-bottom: 1.4rem; }
   .collection-heading { display: block; }
-  .collection-details { text-align: left; margin-top: 1rem; }
-  .collection-details p { display: inline; margin-right: .8rem; }
+  .collection-details { display: flex; flex-wrap: wrap; gap: .25rem .8rem; text-align: left; margin-top: 1rem; }
+  .collection-details p { margin: 0; }
   .cinema { padding: .65rem; margin: 0 -.5rem; }
   .cinema-bar { font-size: .75rem; letter-spacing: .05em; padding: .3rem .25rem .8rem; }
   .now-playing { display: block; padding: 1rem .35rem .5rem; }
