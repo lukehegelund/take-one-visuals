@@ -119,15 +119,15 @@ footer p a{display:inline;font-size:14px;padding:0;background:none;color:#655d4d
 <h2 id="june">June <em>at Belle Gardens</em></h2></div>
 <div id="story">
 <figure class="scene">
- <div class="art" inert aria-hidden="true"><video muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" tabindex="-1" poster="media/lawn.jpg" src="media/lawn.mp4"></video></div>
+ <div class="art" inert aria-hidden="true"><video muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" tabindex="-1" poster="media/lawn.jpg?v=2" src="media/lawn.mp4"></video></div>
  <figcaption><span class="folio" aria-hidden="true">I</span>From the wraparound porch, you can see the whole aisle. White benches curve across the lawn, all the way to a little gazebo tucked into the trees.</figcaption>
 </figure>
 <figure class="scene">
- <div class="art" inert aria-hidden="true"><video muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" tabindex="-1" poster="media/porch.jpg" src="media/porch.mp4"></video></div>
+ <div class="art" inert aria-hidden="true"><video muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" tabindex="-1" poster="media/porch.jpg?v=2" src="media/porch.mp4"></video></div>
  <figcaption><span class="folio" aria-hidden="true">II</span>Caleb looks down at his little black book. Brianna starts to laugh and reaches for him as he wipes his eyes.</figcaption>
 </figure>
 <figure class="scene">
- <div class="art" inert aria-hidden="true"><video muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" tabindex="-1" poster="media/vows.jpg" src="media/vows.mp4"></video></div>
+ <div class="art" inert aria-hidden="true"><video muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" tabindex="-1" poster="media/vows.jpg?v=2" src="media/vows.mp4"></video></div>
  <figcaption><span class="folio" aria-hidden="true">III</span>Under the porch lights, they sway through their first dance. <em>“My time is our time, and I want endless hours with you.”</em> — Brianna</figcaption>
 </figure>
 </div>
@@ -223,19 +223,26 @@ function choosePanel(){
  if(current && current.fraction>=.45 && (!best || current.distance<=best.distance+Math.min(30,h*.035)))return active;
  return best?.panel || null;
 }
+// Fade in a moving scene only when the browser has started playback.
+function reveal(clip){
+ if(clip.parentElement===active)active.classList.add('current');
+}
+for(const clip of stories)clip.addEventListener('playing',()=>reveal(clip));
 function syncStories(){
  frame=0;
- const next=choosePanel();
- if(next!==active){
-   active=next;
-   for(const panel of panels)panel.classList.toggle('current',panel===next);
+ active=choosePanel();
+ const selected=active?.querySelector('video');
+ for(const clip of stories){
+   if(clip!==selected)clip.parentElement.classList.remove('current');
+   if((clip!==selected || suspended || document.hidden) && !clip.paused)clip.pause();
  }
- const selected=(!suspended && !document.hidden && active)?active.querySelector('video'):null;
- // Fade the outgoing frame as a still. Only the incoming scene moves.
- for(const clip of stories)if(clip!==selected&&!clip.paused)clip.pause();
- if(selected && selected.paused){
+ if(!selected || document.hidden)return;
+ if(suspended){reveal(selected);return}
+ if(selected.paused){
    selected.muted=true;
-   selected.play().catch(()=>{});
+   selected.play().catch(error=>{
+     if(error.name!=='AbortError')reveal(selected);
+   });
  }
 }
 function queueUpdate(){
