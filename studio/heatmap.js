@@ -144,8 +144,8 @@ async function refresh(){
  if(index!==loaded){ready=false;parts=[];stageVisible(false);rows=[];render();}
  el('msg').textContent='Loading activity…';
  try{
-   const member=await tovMembership();
-   if(!member){location.replace('/studio/?next=/studio/heatmap.html');return;}
+   const member=await window.studioReady;
+   if(!member)return;
    if(member.role!=='owner'){el('report').hidden=true;el('msg').textContent='This report is for the TOV owner only.';return;}
    if(id!==seq)return;
    loadInbox(id).catch(()=>{if(id===seq){el('inbox').hidden=false;el('inbox-title').textContent='Couldn’t load inquiries. Refresh to retry.';}});
@@ -159,7 +159,18 @@ async function refresh(){
 }
 addEventListener('pagehide',()=>{seq++;clearInbox();});
 addEventListener('pageshow',e=>{if(e.persisted)refresh();});
-if(location.hash==='#inbox')el('inbox').open=true;
+function toggleInbox(){
+ el('inbox').open=location.hash==='#inbox';
+ window.scrollTo(0,0);
+}
+toggleInbox();window.addEventListener('hashchange',toggleInbox);
+el('inbox').addEventListener('toggle',()=>{
+ const hash=el('inbox').open?'#inbox':'';
+ if(location.hash!==hash){history.replaceState(null,'',location.pathname+hash);window.dispatchEvent(new Event('hashchange'));}
+});
+function refreshInbox(){if(!document.hidden&&!el('inbox').hidden)loadInbox(seq).catch(()=>{});}
+setInterval(refreshInbox,30000);window.addEventListener('focus',refreshInbox);
+document.addEventListener('visibilitychange',refreshInbox);
 el('reload').onclick=refresh;el('page').onchange=el('days').onchange=refresh;el('layout').onchange=render;
 el('area').onchange=el('kind').onchange=draw;addEventListener('resize',draw);
 tovAuth.auth.onAuthStateChange(event=>{if(event==='SIGNED_OUT'){seq++;clearInbox();rows=[];el('report').hidden=true;location.replace('/studio/');}});

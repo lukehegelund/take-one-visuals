@@ -1,2 +1,18 @@
 /* Shared workspace chrome makes both tools feel like one application. */
 .tov-nav{display:flex;align-items:center;gap:24px;min-height:54px;padding:8px 22px;background:#191c1f;border-bottom:1px solid #34383d;color:#e4e7eb;font:13px/1.5 system-ui,-apple-system,sans-serif}.tov-nav .tov-brand{color:#e4e7eb;text-decoration:none;font-size:12px;font-weight:750;letter-spacing:1.8px}.tov-tabs{display:flex;gap:6px}.tov-tabs a{padding:7px 18px;border:1px solid transparent;border-radius:5px;text-decoration:none;color:#9da5ad;font-weight:600}.tov-tabs a:hover{background:#2a2e33;color:#e4e7eb}.tov-tabs a[aria-current=page]{background:#342b20;border-color:#79603f;color:#e4b57d}.tov-nav .tov-account{margin-left:auto;background:transparent;border:0;color:#9da5ad;font:inherit;cursor:pointer;padding:6px}.tov-nav a:focus-visible,.tov-nav button:focus-visible{outline:2px solid #e4b57d;outline-offset:3px}@media(max-width:600px){.tov-nav{padding:8px 12px;gap:10px}.tov-nav .tov-brand{display:none}.tov-tabs a{padding:7px 14px}}
+.tov-checking body{visibility:hidden}
+.tov-nav{box-sizing:border-box;gap:14px;flex-wrap:wrap;position:relative;z-index:10}
+.tov-nav .tov-tabs{flex-wrap:wrap;gap:4px}
+.tov-nav .tov-tabs a{padding:6px 12px}
+.tov-nav .tov-account,.tov-nav #studio-state{padding:6px;background:transparent;white-space:nowrap;color:#d1d5d7;font:inherit;border:0;cursor:pointer;margin:0}
+.tov-nav #studio-state{margin-left:auto;color:#ffd191}
+.tov-nav #studio-state:disabled{cursor:default;color:#afc8b9;opacity:1}
+.tov-nav .tov-account:last-child{margin-left:0}
+.tov-nav #studio-state[hidden]+.tov-account{margin-left:auto}
+.tov-conflict{background:#fff;color:#193c32;border:1px solid #cfc8bb;border-radius:10px;font:16px/1.5 system-ui;max-width:min(420px,90vw)}
+.tov-conflict button{padding:10px;background:#193c32;color:#fff;border:0;border-radius:5px;margin:4px;cursor:pointer}
+@media(max-width:940px){.tov-nav .tov-brand{display:none}.tov-nav{gap:6px;padding:6px 10px}.tov-nav .tov-tabs a{padding:6px 9px}}
+@media(max-width:620px){.tov-nav .tov-tabs{width:100%;justify-content:space-between}.tov-nav .tov-tabs a{font-size:12px;padding:6px 4px}.tov-nav .tov-account,.tov-nav #studio-state{font-size:12px;padding:3px 6px}}
+
+.tov-nav{flex-shrink:0}
+.tov-nav #release-ready{background:#f3dfbf;color:#292318;border:0;padding:6px 12px;border-radius:5px;cursor:pointer}

@@ -1,0 +1,27 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f7f4ee;color:#203d34;font:16px/1.5 -apple-system,system-ui,sans-serif}
+main{margin:34px auto;width:min(1060px,91%);overflow-wrap:anywhere}
+h1,h2,strong{font:normal 44px/1.1 Georgia,serif;letter-spacing:-.035em;margin:22px 0 10px}
+h2{font-size:29px}small,footer{font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+footer{padding:22px 0;color:#596c63;letter-spacing:.035em}
+a{color:inherit;text-underline-offset:3px}
+button,input{font:inherit;color:inherit}
+main button,input{font-size:15px;padding:10px 14px;border:1px solid #c9cdc3;border-radius:7px;background:white;color:#203d34}
+main button{cursor:pointer}main button:hover{background:#edf1e9}
+.row,#tabs{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+#status{font-size:14px;color:#536a60;margin:0 0 1.3rem}
+#stats,#results,#inputs{display:grid;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr))}
+#results,#inputs{grid-template-columns:repeat(3,minmax(0,1fr));margin:18px 0}
+#stats div,#results div{padding:20px;background:#193c32;color:#f9f7ee;border-radius:12px}
+strong{font-size:38px;display:block;margin:10px 0 0}
+.tools{padding:18px 0}.tools a{text-decoration:none;border-bottom:1px solid #b2bcaf;font-size:15px}
+#tabs{justify-content:flex-start;border-bottom:1px solid #d3d4c9;gap:2px;margin:12px 0 18px}
+#tabs button{background:transparent;border:0;border-bottom:3px solid transparent;border-radius:0;padding:10px 13px}
+#tabs button[aria-pressed=true]{border-color:#a26037;color:#733a15;font-weight:600}
+article,#list>div,#costs{background:white;border:1px solid #deddd4;margin-bottom:12px;border-radius:12px;padding:19px 22px}
+article{background:#ece7da;border-color:#d4cbb7}article h2{margin-top:10px}
+p{margin:8px 0;white-space:pre-line}p:empty{display:none}
+#list a,#review a{display:inline-block;font-size:14px;padding:.3rem 1rem .3rem 0}
+#list .bar{display:grid;gap:10px;grid-template-columns:minmax(120px,1fr) 2fr 28px;font-size:14px}meter{width:100%}
+label{font-size:14px}input{display:block;width:100%;margin-top:6px;font-size:16px}
+@media(max-width:740px){#stats,#results,#inputs{grid-template-columns:1fr 1fr;gap:8px}#stats div,#results div,article,#costs,#list>div{padding:15px}strong{font-size:29px}h1{font-size:36px}main{margin:20px auto}#tabs button{padding:9px 8px;font-size:14px}#inputs label{display:flex;flex-direction:column;justify-content:space-between}}

@@ -14,10 +14,14 @@ window.tovMembership = async function(){
  return result.data ? {user,role:result.data.role}:null;
 };
 
-// Remember only the destination, never passwords or a cached authorization role.
-window.tovDestination = function(role, requested){
- const paths={ '/studio/heatmap.html':['owner'], '/editor-preview/':['owner','editor'], '/cam-b/':['owner','shooter'] };
- let saved;try{saved=localStorage.getItem('tov-last-workspace');}catch{}
- for(const path of [requested,saved])if(paths[path]?.includes(role))return path;
- return role==='editor'?'/editor-preview/':'/cam-b/';
+window.studioTools=[
+ ['Dashboard','/studio/dashboard.html',['owner']],
+ ['Inquiries','/studio/heatmap.html#inbox',['owner']],
+ ['Heatmaps','/studio/heatmap.html',['owner']],
+ ['Shotlist','/cam-b/',['owner','shooter']],
+ ['Editor','/editor-preview/',['owner','editor']]
+];
+window.tovDestination=function(role,requested){
+ const allowed=studioTools.filter(t=>t[2].includes(role)).map(t=>t[1]);
+ return allowed.includes(requested)?requested:allowed[0]||'/studio/';
 };

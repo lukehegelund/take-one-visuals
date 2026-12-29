@@ -1,12 +1,16 @@
-/* Review notes are device-local and independent of the editing timeline. */
+/* Review notes sync separately from timeline edits. */
 (() => {
   'use strict';
   const key = 'tov-final-pass-v1';
   let workflow, active = 0, saved = {};
-  try {
-    const input = JSON.parse(localStorage.getItem(key));
-    if (input && typeof input === 'object' && !Array.isArray(input)) saved = input;
-  } catch {}
+  let cloud;
+  window.loadReview = async () => {
+    cloud = await studioState.open('review',key,value=>{
+      if (document.activeElement?.matches('textarea,input'))return false;
+      saved=value || {};if(workflow)renderStage();return true;
+    });
+    saved=cloud.value||{};
+  };
   const node = (tag, text, className) => {
     const el = document.createElement(tag);
     if (text !== undefined) el.textContent = text;
@@ -15,10 +19,7 @@
   };
   const checked = (stage, i) => saved[stage.id]?.checks?.[i] === true;
   const count = stage => stage.checks.filter((_, i) => checked(stage, i)).length;
-  function persist() {
-    try { localStorage.setItem(key, JSON.stringify(saved)); }
-    catch { document.getElementById('final-storage').textContent = 'Device storage is unavailable; these review notes will last only for this visit.'; }
-  }
+  function persist() { cloud.save(saved); }
   function progress() {
     const complete = workflow.stages.filter(s => count(s) === s.checks.length).length;
     document.getElementById('final-progress').textContent = `${complete} of ${workflow.stages.length} stages reviewed`;
@@ -106,7 +107,7 @@
       button.append(node('span', String(i + 1).padStart(2, '0'), 'final-stage-number'), node('span', s.title), node('span', undefined, 'final-stage-count'));
       button.onclick = () => select(i); nav.append(button);
     });
-    side.append(nav, node('p', workflow.reviewNote, 'final-local-note'));
+    side.append(nav, node('p', workflow.reviewNote.replace('saved on this device','synced to your Studio account'), 'final-local-note'));
     const storage = node('p', undefined, 'final-local-note'); storage.id = 'final-storage'; side.append(storage);
     const stage = node('section'); stage.id = 'final-stage'; stage.setAttribute('aria-label', 'Selected finishing stage');
     layout.append(side, stage); panel.append(layout);

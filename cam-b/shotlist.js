@@ -1,9 +1,18 @@
 /* Each section has two coverage levels; footage rotates across three distinct weddings. */
 (async function init(){
+if(!await window.studioReady)return;
 const response=await fetch('shots.json',{cache:'no-cache'});if(!response.ok)throw new Error('Shotlist unavailable');
 const groups=await response.json(),shots=groups.flatMap(g=>g.shots),ids=new Set(shots.map(s=>s.id));
 const key='tov-camb-checklist-v1';let captured=new Set();
-try{captured=new Set(JSON.parse(localStorage.getItem(key)||'[]').filter(id=>ids.has(id)))}catch{}
+const restored=value=>new Set((Array.isArray(value)?value:[]).filter(id=>ids.has(id)));
+const cloud=await studioState.open('shotlist',key,value=>{
+ captured=restored(value);
+ for(const card of document.querySelectorAll('.shot[data-id]')){
+   const on=captured.has(Number(card.dataset.id));card.querySelector('input').checked=on;card.classList.toggle('done',on);
+ }
+ updateProgress();return true;
+});
+captured=restored(cloud.value);
 let paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const list=document.querySelector('#shotlist'),players=[];
 const asset=path=>path+'?v=20261003-2';
@@ -15,7 +24,7 @@ function timeline(shot){
  for(let i=0;i<13;i++){const x=62+i*44,selected=slots.includes(i);picture+=`<rect data-slot="${i}" x="${x}" y="70" width="41" height="40" rx="3" fill="${selected?'#e6c587':'#59675d'}" stroke="${selected?'#fff2d2':'#879589'}" stroke-width="${selected?2:0.5}"/><text x="${x+20.5}" y="94" text-anchor="middle" fill="${selected?'#282c26':'#e4ebe4'}" font-size="12">${i+1}</text>`}
  return `<svg class="template-thumb" viewBox="0 0 650 210" role="img" aria-label="Wedding film timeline. Highlighted placement: ${escape(slots.map(i=>slotNames[i]).join(', '))}"><title>${escape(shot.title)}: ${escape(slots.map(i=>slotNames[i]).join(', '))}</title><rect width="650" height="210" rx="7" fill="#252c28"/><text x="20" y="26" fill="#e7eee7" font-size="14">WEDDING FILM · TEMPLATE</text><text x="62" y="56" fill="#b1bdb1" font-size="11">INTRO</text><text x="194" y="56" fill="#b1bdb1" font-size="11">VOW-LED PICTURE</text><text x="502" y="56" fill="#b1bdb1" font-size="11">RECEPTION</text><text x="590" y="56" fill="#b1bdb1" font-size="11">END</text><text x="18" y="94" fill="#aabbad" font-size="12">V1</text>${picture}<text x="18" y="134" fill="#aabbad" font-size="12">A1</text><rect x="62" y="119" width="482" height="22" rx="3" fill="#567494"/><rect x="546" y="119" width="86" height="22" rx="3" fill="#698fb0"/><text x="78" y="134" fill="white" font-size="11">Music builds → kiss → cheer</text><text x="549" y="134" fill="white" font-size="9">Reception song</text><text x="18" y="163" fill="#aabbad" font-size="12">A2</text><rect x="194" y="148" width="176" height="22" rx="3" fill="#856693"/><text x="215" y="163" fill="white" font-size="11">Groom vows</text><rect x="414" y="148" width="88" height="22" rx="3" fill="#9874a7"/><text x="422" y="163" fill="white" font-size="10">Bride vows</text><text x="18" y="192" fill="#aabbad" font-size="12">A3</text><rect x="502" y="177" width="42" height="22" rx="3" fill="#6a8869"/><text x="550" y="192" fill="#b7c6b8" font-size="10">Natural sound</text></svg>`;
 }
-function save(){try{localStorage.setItem(key,JSON.stringify([...captured]))}catch{}updateProgress()}
+function save(){cloud.save([...captured]);updateProgress()}
 function updateProgress(){const essentials=shots.filter(s=>s.category==='essential');const done=essentials.filter(s=>captured.has(s.id)).length;const ideas=shots.filter(s=>s.category==='ideas'&&captured.has(s.id)).length;document.querySelector('#progress').textContent=`${done} / ${essentials.length} essentials captured${ideas?` · ${ideas} other ideas`:''}`}
 function play(player){const v=player.video;if(!v.getAttribute('src'))v.src=asset(player.shot.variations[player.index].src);v.muted=true;v.play().catch(()=>{})}
 function select(player,index){player.index=index;const variant=player.shot.variations[index],v=player.video;v.poster=asset(variant.poster);v.src=asset(variant.src);player.caption.textContent=variant.wedding+(variant.example?' · '+variant.example:'');player.count.textContent=`${index+1} / 3`;player.dots.forEach((dot,i)=>dot.setAttribute('aria-pressed',String(i===index)));if(player.visible&&((!paused&&player.manual!=='pause')||player.manual==='play'))play(player)}
@@ -53,7 +62,7 @@ for(const [sectionIndex,group] of groups.entries()){
 }
 const pause=document.querySelector('#pause');function updatePause(){pause.textContent=paused?'Resume clips':'Pause all clips'}
 pause.addEventListener('click',()=>{paused=!paused;for(const p of players){p.manual=null;if(paused)p.video.pause();else if(p.visible)play(p)}updatePause()});
-document.querySelector('#reset').addEventListener('click',()=>{if(!confirm('Clear the captured shots on this device?'))return;captured.clear();document.querySelectorAll('.shot input').forEach(c=>c.checked=false);document.querySelectorAll('.shot').forEach(c=>c.classList.remove('done'));save()});
+document.querySelector('#reset').addEventListener('click',()=>{if(!confirm('Clear captured shots on all your signed-in devices?'))return;captured.clear();document.querySelectorAll('.shot input').forEach(c=>c.checked=false);document.querySelectorAll('.shot').forEach(c=>c.classList.remove('done'));save()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)players.forEach(p=>p.video.pause());else if(!paused)players.filter(p=>p.visible&&p.manual!=='pause').forEach(play)});
 updateProgress();updatePause();
 })().catch(()=>{document.querySelector('#shotlist').innerHTML='<p class="load-error">The shotlist could not load. Refresh the page to try again.</p>'});

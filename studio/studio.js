@@ -7,7 +7,7 @@ async function refresh(){
  $('password-help').hidden=false;$('login').hidden=true;$('workspace').hidden=true;$('logout').hidden=true;$('retry').hidden=true;
  try{
   const member=await tovMembership();
-  if(!member){const {data:{session}}=await tovAuth.auth.getSession();$('status').textContent=session?'This account has no TOV access. Contact Luke to be invited.':'Log in to open your shotlist and editor template.';$('login').hidden=!!session;$('logout').hidden=!session;return;}
+  if(!member){const {data:{session}}=await tovAuth.auth.getSession();$('status').textContent=session?'This account has no TOV access. Contact Luke to be invited.':'Log in to open your TOV tools.';$('login').hidden=!!session;$('logout').hidden=!session;return;}
   $('status').textContent=`Logged in as ${member.user.email}.`;
   if(member.role!=='couple')location.replace(tovDestination(member.role,new URLSearchParams(location.search).get('next')));
   $('workspace').hidden=false;$('logout').hidden=false;

@@ -15,7 +15,7 @@ const assert=require('node:assert/strict');
   else if(url.includes('/user'))data=user;
   else if(url.includes('/logout'))return r.fulfill({status:204});
   else if(url.includes('/tov_studio_memberships'))data=role?{role}:null;
-  else throw Error('Unexpected backend request');
+  else if(url.includes('tov_workspace_state'))data=[];else if(url.includes('tov_inquiries'))data=[];else throw Error('Unexpected backend request');
   await r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(data)});
  });}
  await backend(context);let page=await context.newPage();
@@ -26,12 +26,12 @@ const assert=require('node:assert/strict');
  const state=await context.storageState();const saved=state.origins[0].localStorage.find(x=>x.name==='tov-studio-auth-v1');
  const session=JSON.parse(saved.value);session.expires_at=Math.floor(Date.now()/1000)-10;saved.value=JSON.stringify(session);
  await context.close();context=await browser.newContext({storageState:state});await backend(context);page=await context.newPage();
- await page.goto(base+'/studio/');await page.waitForURL('**/editor-preview/');await page.locator('.tov-nav').waitFor();assert(refreshes>0);
- offline=true;await page.reload();await page.getByRole('button',{name:'Try again'}).waitFor();assert(page.url().endsWith('/editor-preview/'));assert(await page.evaluate(()=>!!localStorage.getItem('tov-studio-auth-v1')));
+ await page.goto(base+'/studio/');await page.waitForURL('**/studio/dashboard.html');await page.locator('.tov-nav').waitFor();assert(refreshes>0);
+ offline=true;await page.reload();await page.getByRole('button',{name:'Try again'}).waitFor();assert(page.url().endsWith('/studio/dashboard.html'));assert(await page.evaluate(()=>!!localStorage.getItem('tov-studio-auth-v1')));
  offline=false;await page.getByRole('button',{name:'Try again'}).click();await page.locator('.tov-nav').waitFor();
  // Revoked membership never grants access from a remembered workspace.
  role=null;await page.reload();await page.waitForURL('**/studio/?next=*');await page.getByText('This account has no TOV access.',{exact:false}).waitFor();assert(await page.locator('#login').isHidden());
- role='owner';await page.reload();await page.waitForURL('**/editor-preview/');await page.getByRole('button',{name:'Log out'}).click();await page.waitForURL('**/studio/');await page.locator('#login').waitFor();assert(!(await page.evaluate(()=>localStorage.getItem('tov-studio-auth-v1'))));
+ role='owner';await page.reload();await page.waitForURL('**/studio/dashboard.html');await page.getByRole('button',{name:'Log out'}).click();await page.waitForURL('**/studio/');await page.locator('#login').waitFor();assert(!(await page.evaluate(()=>localStorage.getItem('tov-studio-auth-v1'))));
  await page.goto(base+'/editor-preview/');await page.waitForURL('**/studio/?next=*');await page.locator('#login').waitFor();
  await browser.close();console.log('Device session journeys passed: login, reload, reopen/refresh, offline retry, revoked role, explicit logout. Simulated backend; real bundled SDK.');
 })().catch(e=>{console.error(e);process.exit(1)});
