@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "slug": "kyle-danielle",
+  "names": "Kyle & Danielle",
+  "date": "2026-07-17",
+  "status": "published",
+  "drive_folder_id": "1yAiUGER4wn1X4IiC9Nct8yMU2JNLK3E1",
+  "videos": [
+    {
+      "id": "family-film",
+      "title": "Family Film",
+      "drive_id": "1H3az13WAuYm3cIvkLXObTJu7YrlEKdlu",
+      "format": "landscape",
+      "description": ""
+    }
+  ],
+  "cover": {
+    "source": "drive",
+    "video_id": "1H3az13WAuYm3cIvkLXObTJu7YrlEKdlu",
+    "time_seconds": 35
+  }
+}
