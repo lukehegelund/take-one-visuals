@@ -149,9 +149,9 @@ def build(p):
   "areaServed": {{ "@type": "City", "name": "{esc(p['city'])}", "containedInPlace": {{ "@type": "State", "name": "{p['state']}" }} }},
   "audience": {{ "@type": "Audience", "audienceType": "Engaged couples" }},
   "offers": [
-    {{ "@type": "Offer", "name": "Ceremony", "price": "1000", "priceCurrency": "USD", "description": "Up to 2 hours. Full uncut ceremony video." }},
+    {{ "@type": "Offer", "name": "Full Day", "price": "2000", "priceCurrency": "USD", "description": "Up to 10 hours. Full uncut ceremony and vows, a 3 to 7 minute highlight film with your vows, and drone when conditions allow." }},
     {{ "@type": "Offer", "name": "Ceremony & Reception", "price": "1400", "priceCurrency": "USD", "description": "Up to 5 hours. Full uncut ceremony and vows, a 2 to 5 minute highlight film, and drone when conditions allow." }},
-    {{ "@type": "Offer", "name": "Full Day", "price": "2000", "priceCurrency": "USD", "description": "Up to 10 hours. Full uncut ceremony and vows, a 3 to 7 minute highlight film, and drone when conditions allow." }}
+    {{ "@type": "Offer", "name": "Ceremony", "price": "1000", "priceCurrency": "USD", "description": "Up to 2 hours. Full uncut ceremony video." }}
   ]
 }}
 </script>
@@ -349,9 +349,9 @@ CDA_VENUES = [
 PRICING_BLOCK = """    <h2>What a wedding film costs</h2>
     <p>Three packages, no hidden line items. Every one is filmed and edited by me — you are not handing your day to an associate shooter you have never met.</p>
     <ul>
-      <li><strong>Ceremony — $1,000.</strong> Up to 2 hours. The full ceremony, uncut, with clean audio from the vows.</li>
+      <li><strong>Full Day, $2,000.</strong> I’ll film up to 10 hours of your wedding day. You’ll get your full, uncut ceremony and a 3 to 7 minute highlight film with your vows. Drone footage is included when conditions allow.</li>
       <li><strong>Ceremony &amp; Reception — $1,400.</strong> Up to 5 hours. Your full ceremony and vows uncut, a 2 to 5 minute highlight film, and drone footage when conditions allow.</li>
-      <li><strong>Full Day — $2,000.</strong> Up to 10 hours. Your full ceremony and vows uncut, a 3 to 7 minute highlight film, and drone footage when conditions allow.</li>
+      <li><strong>Ceremony — $1,000.</strong> Up to 2 hours. The full ceremony, uncut, with clean audio from the vows.</li>
     </ul>
     <p>Uncut reception speeches and uncut first dances are optional, at $200 each.</p>"""
 
@@ -362,10 +362,10 @@ SPOKANE = {
     "crumb": "Spokane Wedding Videographer",
     "h1": "Spokane Wedding Videographer",
     "title": "Spokane Wedding Videographer | Take One Visuals",
-    "meta_desc": "Wedding films for Spokane couples by Luke Hegelund. Filmed at Manito Park, The Glasshouse On Monroe, Saltese Uplands and more. 5.0 stars, 14 Google reviews. No travel fee in Spokane.",
-    "og_desc": "Story-driven wedding films for Spokane couples by Take One Visuals — filmed at Manito Park, The Glasshouse On Monroe, Saltese Uplands and more.",
+    "meta_desc": "Spokane wedding videography by Luke Hegelund. Full Day includes up to 10 hours, your full uncut ceremony and a highlight film with your vows for $2,000.",
+    "og_desc": "Spokane wedding videography by Luke Hegelund. Full Day includes up to 10 hours, your full uncut ceremony and a highlight film with your vows for $2,000.",
     "service_name": "Spokane Wedding Videographer",
-    "service_desc": "Heirloom-quality, story-driven wedding films for couples in Spokane, Washington, by Luke Hegelund of Take One Visuals.",
+    "service_desc": "Spokane wedding videography by Luke Hegelund. Full Day includes up to 10 hours, your full uncut ceremony and a highlight film with your vows for $2,000.",
     "intro": "Cinematic, story-driven wedding films for couples getting married in Spokane and across Eastern Washington — shot and edited by hand, not templated.",
     "films_eyebrow": "Spokane-Area Films",
     "faq_heading": "Questions Spokane couples ask",
@@ -391,7 +391,7 @@ SPOKANE = {
     <h2>How the work actually goes</h2>
     <ul>
       <li><strong>We talk first.</strong> Before anything is signed, a real conversation about your day and what you'd hate to lose.</li>
-      <li><strong>Fast turnaround.</strong> Several Spokane couples have watched a highlight the same night at their reception. The full film follows in about two weeks.</li>
+      <li><strong>Delivery.</strong> I’ll go over the delivery timeline with you before you book, and you’ll have it in writing in your contract.</li>
       <li><strong>Drone when it's safe and legal.</strong> Included at no extra cost when weather and airspace allow.</li>
       <li><strong>One revision round, free.</strong> Reordering, audio, color — whatever it needs to land.</li>
     </ul>""",
@@ -410,7 +410,7 @@ SPOKANE = {
         ),
         (
             "How quickly will we get our wedding film?",
-            "A short highlight is often ready within days, and several couples have watched one the same night at their reception. The full wedding film is delivered in about two weeks.",
+            "I’ll go over the delivery timeline with you before you book, and you’ll have it in writing in your contract.",
         ),
         (
             "Do you work with our photographer?",
@@ -430,10 +430,10 @@ CDA = {
     "crumb": "Coeur d'Alene Wedding Videographer",
     "h1": "Coeur d'Alene Wedding Videographer",
     "title": "Coeur d'Alene Wedding Videographer | Take One Visuals",
-    "meta_desc": "Wedding films for Coeur d'Alene and North Idaho couples by Luke Hegelund of Take One Visuals. Based 20 minutes away in Post Falls — no travel fee. 5.0 stars, 14 Google reviews.",
-    "og_desc": "Story-driven wedding films for Coeur d'Alene and North Idaho couples by Take One Visuals — based 20 minutes away in Post Falls.",
+    "meta_desc": "Coeur d'Alene wedding videography by Luke Hegelund. Full Day includes up to 10 hours, your full uncut ceremony and a highlight film with your vows for $2,000.",
+    "og_desc": "Coeur d'Alene wedding videography by Luke Hegelund. Full Day includes up to 10 hours, your full uncut ceremony and a highlight film with your vows for $2,000.",
     "service_name": "Coeur d'Alene Wedding Videographer",
-    "service_desc": "Heirloom-quality, story-driven wedding films for couples in Coeur d'Alene, Idaho, by Luke Hegelund of Take One Visuals.",
+    "service_desc": "Coeur d'Alene wedding videography by Luke Hegelund. Full Day includes up to 10 hours, your full uncut ceremony and a highlight film with your vows for $2,000.",
     "intro": "Cinematic, story-driven wedding films for couples getting married on Lake Coeur d'Alene and across North Idaho — filmed by someone who lives twenty minutes away.",
     "films_eyebrow": "North Idaho Films",
     "faq_heading": "Questions North Idaho couples ask",
@@ -464,7 +464,7 @@ CDA = {
     <h2>How the work actually goes</h2>
     <ul>
       <li><strong>We talk first.</strong> A real conversation about your day before anything gets signed.</li>
-      <li><strong>Fast turnaround.</strong> Past couples have watched a highlight the same night at their reception; the full film follows in about two weeks.</li>
+      <li><strong>Delivery.</strong> I’ll go over the delivery timeline with you before you book, and you’ll have it in writing in your contract.</li>
       <li><strong>Drone over the lake when it's legal.</strong> Included when weather and airspace allow — worth checking early, since parts of the shoreline are restricted.</li>
       <li><strong>One revision round, free.</strong> Included on every edited video.</li>
     </ul>""",
