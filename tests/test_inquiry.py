@@ -17,7 +17,14 @@ class InquiryTests(unittest.TestCase):
                 self.assertNotIn('honey'+'book.com',page.lower())
                 if key!='films':
                     self.assertEqual(2,page.count(shared.LINK))
-                    self.assertEqual(2,page.count(shared.PRICE))
+                    self.assertEqual(1 if key=='home' else 2,page.count(shared.PRICE))
+                if key=='home':
+                    hero,rest=page.split('</header>',1)
+                    self.assertNotIn('$',hero.split('<header class="hero">')[1])
+                    self.assertIn(shared.LINK,hero)
+                    self.assertIn(shared.INVITE,rest)
+                    self.assertLess(rest.index('id="films"'),rest.index(shared.PRICE))
+                    self.assertIn('$1,000',rest.split('id="inquire"')[1])
 
     def test_generator_preserves_new_intake(self):
         for city in cities.PAGES:

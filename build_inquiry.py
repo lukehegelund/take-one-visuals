@@ -27,8 +27,13 @@ def update(html, filename):
         html = html.replace('</body>', '<script defer src="/inquiry.js"></script>\n</body>')
     if filename != 'films.html':
         html = html.replace('  <div class="hero-scroll">Scroll</div>\n','')
-        if 'class="btn date-link"' not in html.split('</header>')[0]:
-            html = html.replace('</h1>', '</h1>\n    '+PRICE+'\n    '+LINK,1)
+        hero, end_header, rest = html.partition('</header>')
+        if filename == 'index.html':
+            hero = hero.replace('    '+PRICE+'\n', '')
+        if 'class="btn date-link"' not in hero:
+            offer = '' if filename == 'index.html' else PRICE+'\n    '
+            hero = hero.replace('</h1>', '</h1>\n    '+offer+LINK,1)
+        html = hero + end_header + rest
         if 'class="after-films"' not in html:
             end = html.index('  </div>\n</section>',html.index('id="films"'))
             html = html[:end]+'    '+INVITE+'\n'+html[end:]
