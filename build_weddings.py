@@ -110,6 +110,7 @@ def shell(title, description, path, content, preview=False, thumbnail=None):
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/weddings.css">
 <script src="/weddings.js" defer></script>
+<script defer src="/site-counts.js?v=2"></script>
 </head><body class="wedding-page">
 <a class="skip-link" href="#main">Skip to content</a>
 <nav class="nav solid" aria-label="Main navigation"><a href="/" class="wordmark">Take One Visuals</a>
@@ -170,6 +171,22 @@ def build(root=ROOT, preview=False, check=False):
     outputs = {root / 'weddings/index.html': archive_page(included, preview)}
     for record in included:
         outputs[root / 'weddings' / record['slug'] / 'index.html'] = couple_page(record, preview)
+    # Keep a stable numeric ID for each published page. Do not recycle retired IDs.
+    tracker = root / 'site-counts.js'
+    if tracker.exists() and not preview:
+        source = tracker.read_text()
+        match = re.search(r'^  const pages=(.*);$', source, re.M)
+        if not match:
+            raise ValueError('Missing site-counts page registry')
+        pages = json.loads(match.group(1))
+        published = {f'/weddings/{r["slug"]}/': r['names'] for r in included}
+        for i in range(5, len(pages)):
+            url = pages[i][0]
+            pages[i] = [url, published.pop(url)] if url in published else [None, None]
+        pages.extend(sorted(published.items()))
+        # No draft names or arbitrary script content may enter the registry.
+        encoded = json.dumps(pages, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
+        outputs[tracker] = source[:match.start(1)] + encoded + source[match.end(1):]
     # A separate sitemap avoids rewriting unrelated pages' modification dates.
     urls = ['/weddings/'] + [f'/weddings/{r["slug"]}/' for r in included]
     outputs[root / 'weddings/sitemap.xml'] = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>https://takeonevisuals.com{url}</loc></url>\n' for url in urls) + '</urlset>\n'

@@ -333,6 +333,7 @@ def build(p):
 </div>
 
 <script src="site.js"></script>
+<script defer src="/site-counts.js?v=2"></script>
 
 <!-- ─── Honeybook contact form loader ──────────────────── -->
 <img height="1" width="1" style="display:none" src="https://www.honeybook.com/p.png?pid=69bf22995cc4520007e98898" alt="" />
@@ -523,10 +524,18 @@ if __name__ == "__main__":
     import argparse
     from pathlib import Path
     parser = argparse.ArgumentParser()
+    parser.add_argument('--analytics-only', action='store_true', help='Install tracking without replacing subsequent edits to published copy')
     parser.add_argument('--navigation-only', action='store_true', help='Update Films links while preserving later editorial changes in the published pages')
     args = parser.parse_args()
     for page in PAGES:
-        if args.navigation_only:
+        if args.analytics_only:
+            html = Path(page['file']).read_text()
+            counts = '<script defer src="/site-counts.js?v=2"></script>'
+            marker = '<script src="site.js"></script>'
+            if counts not in html:
+                assert marker in html
+                html = html.replace(marker, marker + '\n' + counts)
+        elif args.navigation_only:
             # The published city copy was edited after the original generator.
             # Navigation updates must not revert those verified editorial changes.
             html = Path(page['file']).read_text()
