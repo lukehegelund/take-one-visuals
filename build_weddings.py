@@ -170,7 +170,14 @@ def build(root=ROOT, preview=False, check=False):
     included = [r for r in records if preview or r['status'] == 'published']
     outputs = {root / 'weddings/index.html': archive_page(included, preview)}
     for record in included:
-        outputs[root / 'weddings' / record['slug'] / 'index.html'] = couple_page(record, preview)
+        destination = root / 'weddings' / record['slug'] / 'index.html'
+        # Preserve the approved custom story when rebuilding the collection index.
+        if record['slug'] == 'katharine-theo' and destination.exists() and destination.read_text().startswith('<!-- Individually designed wedding story.'):
+            story = destination.read_text()
+            if any(v['drive_id'] not in story for v in record['videos']):
+                raise ValueError('Update the Katharine and Theo story for the new film list.')
+            continue
+        outputs[destination] = couple_page(record, preview)
     # Keep a stable numeric ID for each published page. Do not recycle retired IDs.
     tracker = root / 'site-counts.js'
     if tracker.exists() and not preview:
