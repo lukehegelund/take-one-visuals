@@ -67,10 +67,13 @@
 @media (max-width: 800px) { .film-list { grid-template-columns: repeat(2,minmax(0,1fr)); } .archive-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 @media (max-width: 600px) {
   .wedding-shell { padding: 0 1.25rem; }
-  .wedding-page .nav { padding: 1rem 1.25rem; }
+  .wedding-page .nav { padding: .65rem 1rem; gap: .2rem .75rem; flex-wrap: wrap; }
   .wedding-page .wordmark { font-size: 1.25rem; }
-  .wedding-page .nav-links { font-size: .75rem; gap: 1rem; }
-  .wedding-page .nav-links .inquire-link { display: none; }
+  .wedding-page .nav .wordmark { white-space: nowrap; margin-inline: auto; }
+  .wedding-page .nav-links { font-size: .72rem; gap: .85rem; align-items: center; justify-content: flex-end; flex: 0 0 auto; margin-inline: auto; }
+  .wedding-page .nav-links a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; }
+  .wedding-page .nav-links .active { padding: 0; border: 0; text-decoration: underline; text-underline-offset: .4em; }
+  .wedding-page .nav .nav-links .inquire-link { background: var(--ink); color: var(--bg); opacity: 1; padding: 0 .75rem; }
   .collection-header { padding-top: 1.5rem; }
   .back-link { margin-bottom: 1.4rem; }
   .collection-heading { display: block; }
@@ -87,5 +90,8 @@
   .archive-grid { grid-template-columns: 1fr; }
   .archive-controls { display: block; }
   .archive-count { margin-top: 1rem; }
+}
+@media (max-width: 410px) {
+  .wedding-page .nav-links { flex-basis: 100%; justify-content: space-evenly; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .film-choice { transition: none; } }
