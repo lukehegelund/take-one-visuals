@@ -190,7 +190,7 @@
 <!-- Hero poster paints first while the video loads -->
 <link rel="preload" as="image" href="videos/hero-poster.jpg" fetchpriority="high" />
 
-<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="styles.css?v=inquiry1" />
 </head>
 <body>
 
@@ -221,8 +221,9 @@
   <div class="hero-overlay"></div>
   <div class="hero-inner">
     <h1>Relive your best day.</h1>
+    <p class="price-line">Wedding films from $1,400. <span>Full-day coverage for $2,000.</span></p>
+    <a class="btn date-link" href="#inquire">Check my date</a>
   </div>
-  <div class="hero-scroll">Scroll</div>
 </header>
 
 <!-- ─── Intro strip ────────────────────────────────────── -->
@@ -289,6 +290,7 @@
         <span class="location">Pacific Northwest</span>
       </div>
     </article>
+    <div class="after-films"><p class="price-line">Wedding films from $1,400. <span>Full-day coverage for $2,000.</span></p><a class="btn date-link" href="#inquire">Check my date</a></div>
   </div>
 </section>
 
@@ -396,14 +398,33 @@
 </section>
 
 <!-- ─── Final CTA ──────────────────────────────────────── -->
-<section class="cta" id="inquire">
-  <div class="container reveal">
-    <p class="eyebrow">Begin</p>
-    <h2>Tell me about your day.</h2>
-    <p>Every wedding I film starts with a real conversation. Share a few details and I'll be in touch within two days.</p>
+<section class="cta" id="inquire" aria-labelledby="request-title">
+  <div class="container">
+    <h2 id="request-title">Check my date</h2>
+    <p class="request-intro">I’ll check my calendar and email you within two days.</p>
     <div class="inquiry-form-wrap">
-      <div class="hb-p-69bf22995cc4520007e98898-1"></div>
+      <form id="date-request" data-page="home" method="post" hidden>
+        <fieldset>
+          <legend class="visually-off">Wedding inquiry</legend>
+          <label>Your name<input name="person" autocomplete="name" required maxlength="100"></label>
+          <label>Email<input type="email" name="reply" autocomplete="email" autocapitalize="none" spellcheck="false" required maxlength="254" pattern=".+@.+[.].+" title="Enter a complete email address"></label>
+          <div><label>Wedding date<input type="date" name="day_of" required></label>
+            <label class="flexible"><input type="checkbox" name="flexible"> Date still flexible</label>
+          </div>
+          <label>Venue or city <span>(optional)</span><input name="place" maxlength="150" autocomplete="off"></label>
+          <label hidden aria-hidden="true">Leave empty<input name="company" tabindex="-1" autocomplete="off"></label>
+        </fieldset>
+        <button class="btn" type="submit">Ask Luke about availability</button>
+      </form>
+      <p id="request-status" tabindex="-1" role="status" aria-live="polite"></p>
+      <p class="email-option">Prefer email? <a href="mailto:luke@takeonevisuals.com?subject=Wedding%20availability&amp;body=Hi%20Luke!%0D%0A%0D%0AWe%27re%20getting%20married%20on%20%5Bdate%5D%20at%20%5Bvenue%5D%20and%20would%20love%20to%20know%20if%20you%27re%20available!">luke@takeonevisuals.com</a></p>
     </div>
+    <details class="package-details">
+      <summary>What’s included in each package?</summary>
+      <p><b>Full day · $2,000</b>Up to 10 hours, your full ceremony and vows, and a highlight film with your vows.</p>
+      <p><b>Ceremony &amp; reception · $1,400</b>Up to 5 hours, your full ceremony and vows, and a highlight film set to music.</p>
+      <p><b>Ceremony only · $1,000</b>Up to 2 hours and your full, uncut ceremony with vows.</p>
+    </details>
   </div>
 </section>
 
@@ -442,17 +463,9 @@
 </div>
 
 <script src="site.js"></script>
-<script defer src="/site-counts.js?v=2"></script>
+<script defer src="/site-counts.js?v=3"></script>
 
-<!-- ─── Honeybook contact form loader ──────────────────── -->
-<img height="1" width="1" style="display:none" src="https://www.honeybook.com/p.png?pid=69bf22995cc4520007e98898" alt="" />
-<script>
-  (function(h,b,s,n,i,p,e,t) {
-    h._HB_ = h._HB_ || {};h._HB_.pid = i;
-    t=b.createElement(s);t.type="text/javascript";t.async=!0;t.src=n;
-    e=b.getElementsByTagName(s)[0];e.parentNode.insertBefore(t,e);
-  })(window,document,"script","https://widget.honeybook.com/assets_users_production/websiteplacements/placement-controller.min.js","69bf22995cc4520007e98898");
-</script>
 
+<script defer src="/inquiry.js"></script>
 </body>
 </html>

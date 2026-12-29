@@ -2,7 +2,9 @@
 
 Boutique wedding videography website for [takeonevisuals.com](https://takeonevisuals.com).
 
-Static HTML/CSS/JS hosted on GitHub Pages. Films embedded from YouTube. Inquiries handled through Honeybook.
+Static HTML/CSS/JS hosted on GitHub Pages. Films embedded from YouTube. Inquiries go through the tov-inquiry Edge Function to the owner-only website inbox in Studio. No email is sent automatically. Only a publishable key belongs in this repository.
+
+For form changes edit inquiry.html.inc, then run python3 build_inquiry.py and python3 build_location_pages.py --inquiry-only. Keep the latter flag to preserve later edits in published city copy. The client keeps the form hidden until JavaScript is ready. The direct email link stays available independently.
 
 ## Structure
 

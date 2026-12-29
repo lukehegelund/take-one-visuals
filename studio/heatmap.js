@@ -114,14 +114,41 @@ function stageVisible(on){
  el('stage').style.visibility=on?'visible':'hidden';el('area').disabled=!on;
  if(!on){el('stage').style.height='1px';el('total').textContent='Loading layout…';el('mapNote').textContent='';}
 }
+function clearInbox(){
+ el('requests').replaceChildren();el('inbox').hidden=true;
+}
+async function loadInbox(id){
+ const labels={home:'Homepage',films:'Highlights',spokane:'Spokane',cda:'Coeur d’Alene'};
+ const {data,error}=await tovAuth.from('tov_inquiries')
+    .select('id,name,email,venue,wedding_date,received_at,website_page')
+    .not('website_page','is',null).order('received_at',{ascending:false}).limit(100);
+ if(id!==seq)return;
+ const root=el('requests');root.replaceChildren();el('inbox').hidden=false;
+ if(error||!Array.isArray(data)){el('inbox-title').textContent='Couldn’t load inquiries. Refresh to retry.';return;}
+ el('inbox-title').textContent='Website inquiries · '+(data.length===100?'100+':data.length);
+ if(!data.length)root.textContent='No website submissions yet.';
+ for(const row of data){
+   const card=document.createElement('article');
+   function add(tag,value){const node=document.createElement(tag);node.textContent=value;card.append(node);return node;}
+   const date=row.wedding_date?new Date(row.wedding_date+'T12:00:00Z').toLocaleDateString('en-US',{dateStyle:'medium',timeZone:'UTC'}):'Date flexible';
+   const stamp=new Date(row.received_at).toLocaleString('en-US',{timeZone:'America/Los_Angeles',dateStyle:'medium',timeStyle:'short'});
+   add('b',row.name+' · '+date);
+   if(row.venue)add('p',row.venue);
+   add('a',row.email).href='mailto:'+encodeURIComponent(row.email).replace('%40','@')+'?subject=Wedding%20availability';
+   add('p',labels[row.website_page]+' · '+stamp+' PT · #'+row.id).className='note';
+   root.append(card);
+ }
+}
 async function refresh(){
- const id=++seq,index=page();
+ const id=++seq,index=page();clearInbox();
  if(index!==loaded){ready=false;parts=[];stageVisible(false);rows=[];render();}
  el('msg').textContent='Loading activity…';
  try{
    const member=await tovMembership();
    if(!member){location.replace('/studio/?next=/studio/heatmap.html');return;}
    if(member.role!=='owner'){el('report').hidden=true;el('msg').textContent='This report is for the TOV owner only.';return;}
+   if(id!==seq)return;
+   loadInbox(id).catch(()=>{if(id===seq){el('inbox').hidden=false;el('inbox-title').textContent='Couldn’t load inquiries. Refresh to retry.';}});
    const {data,error}=await tovAuth.rpc('tov_page_report',{days:+el('days').value,page_id:index});
    if(id!==seq)return;
    if(error||!Array.isArray(data))throw Error();
@@ -130,7 +157,10 @@ async function refresh(){
    render();if(!ready)backdrop(id,index).catch(()=>{if(id===seq){el('total').textContent='Layout unavailable. Refresh to retry.';}});
  }catch{if(id===seq){el('report').hidden=true;el('msg').textContent='Unable to load the report. Refresh to try again.';}}
 }
+addEventListener('pagehide',()=>{seq++;clearInbox();});
+addEventListener('pageshow',e=>{if(e.persisted)refresh();});
+if(location.hash==='#inbox')el('inbox').open=true;
 el('reload').onclick=refresh;el('page').onchange=el('days').onchange=refresh;el('layout').onchange=render;
 el('area').onchange=el('kind').onchange=draw;addEventListener('resize',draw);
-tovAuth.auth.onAuthStateChange(event=>{if(event==='SIGNED_OUT'){rows=[];el('report').hidden=true;location.replace('/studio/');}});
+tovAuth.auth.onAuthStateChange(event=>{if(event==='SIGNED_OUT'){seq++;clearInbox();rows=[];el('report').hidden=true;location.replace('/studio/');}});
 refresh();

@@ -48,7 +48,7 @@
   footer.insertAdjacentHTML(footer.classList.contains('collection-footer')?'afterend':'beforeend',`<details id="site-privacy" style="max-width:38rem;margin:1rem auto;font:14px/1.55 var(--sans);padding:0 1rem">
   <summary style="cursor:pointer;text-decoration:underline;text-underline-offset:3px">Privacy &amp; analytics choices</summary>
   <p style="margin:12px 0">To see what helps couples find our films, our public site sends grouped counts of clicks, taps, mouse movement by area, sections seen, scroll depth, time visible, broad referral source, page and screen layout to our Supabase service. We keep daily counts for up to 90 days of active collection. No session replay, cross-site IDs, typed text, search terms, form data or exact referral URLs are included. As with other web requests, service providers may process network information such as IP addresses in operational logs.</p>
-  <p>This choice applies to analytics across our public site on this browser. It does not control embedded services such as HoneyBook or YouTube. We honor Global Privacy Control and Do Not Track.</p>
+  <p>This choice applies to analytics across our public site on this browser. It does not control embedded services such as YouTube. We honor Global Privacy Control and Do Not Track.</p>
   <button id="counts-choice" type="button" style="margin:12px 0;padding:10px 15px;cursor:pointer" hidden></button>
   <p id="counts-state" role="status"></p>
 </details>`);

@@ -7,6 +7,7 @@ live in the PAGES list at the bottom.
 """
 
 import json
+import build_inquiry
 from urllib.parse import quote
 
 SITE = "https://takeonevisuals.com"
@@ -286,21 +287,7 @@ def build(p):
 </section>
 
 <!-- ─── Final CTA ──────────────────────────────────────── -->
-<section class="cta" id="inquire">
-  <div class="container reveal">
-    <p class="eyebrow">Begin</p>
-    <h2>{esc(p['cta_heading'])}</h2>
-    <p>{esc(p['cta_copy'])}</p>
-    <p class="cta-contact">
-      <a href="tel:+14255245565">(425) 524-5565</a>
-      <span aria-hidden="true">·</span>
-      <a href="mailto:luke@takeonevisuals.com">luke@takeonevisuals.com</a>
-    </p>
-    <div class="inquiry-form-wrap">
-      <div class="hb-p-69bf22995cc4520007e98898-1"></div>
-    </div>
-  </div>
-</section>
+{build_inquiry.inquiry(f)}
 
 <!-- ─── Footer ─────────────────────────────────────────── -->
 <footer>
@@ -333,17 +320,8 @@ def build(p):
 </div>
 
 <script src="site.js"></script>
-<script defer src="/site-counts.js?v=2"></script>
+<script defer src="/site-counts.js?v=3"></script>
 
-<!-- ─── Honeybook contact form loader ──────────────────── -->
-<img height="1" width="1" style="display:none" src="https://www.honeybook.com/p.png?pid=69bf22995cc4520007e98898" alt="" />
-<script>
-  (function(h,b,s,n,i,p,e,t) {{
-    h._HB_ = h._HB_ || {{}};h._HB_.pid = i;
-    t=b.createElement(s);t.type="text/javascript";t.async=!0;t.src=n;
-    e=b.getElementsByTagName(s)[0];e.parentNode.insertBefore(t,e);
-  }})(window,document,"script","https://widget.honeybook.com/assets_users_production/websiteplacements/placement-controller.min.js","69bf22995cc4520007e98898");
-</script>
 
 </body>
 </html>
@@ -524,13 +502,16 @@ if __name__ == "__main__":
     import argparse
     from pathlib import Path
     parser = argparse.ArgumentParser()
+    parser.add_argument('--inquiry-only', action='store_true', help='Refresh the shared form and pricing while preserving live city edits')
     parser.add_argument('--analytics-only', action='store_true', help='Install tracking without replacing subsequent edits to published copy')
     parser.add_argument('--navigation-only', action='store_true', help='Update Films links while preserving later editorial changes in the published pages')
     args = parser.parse_args()
     for page in PAGES:
-        if args.analytics_only:
+        if args.inquiry_only:
             html = Path(page['file']).read_text()
-            counts = '<script defer src="/site-counts.js?v=2"></script>'
+        elif args.analytics_only:
+            html = Path(page['file']).read_text()
+            counts = '<script defer src="/site-counts.js?v=3"></script>'
             marker = '<script src="site.js"></script>'
             if counts not in html:
                 assert marker in html
@@ -543,6 +524,7 @@ if __name__ == "__main__":
             html = html.replace('<a href="films.html">See every film →</a>', '<a href="/weddings/">See every film →</a>')
         else:
             html = build(page)
+        html = build_inquiry.update(html, page['file'])
         with open(page["file"], "w", encoding="utf-8") as fh:
             fh.write(html)
         print(f"wrote {page['file']}  ({len(html.splitlines())} lines, {len(html)} bytes)")
