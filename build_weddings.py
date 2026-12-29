@@ -172,10 +172,10 @@ def build(root=ROOT, preview=False, check=False):
     for record in included:
         destination = root / 'weddings' / record['slug'] / 'index.html'
         # Preserve the approved custom story when rebuilding the collection index.
-        if record['slug'] == 'katharine-theo' and destination.exists() and destination.read_text().startswith('<!-- Individually designed wedding story.'):
+        if record['slug'] in ('katharine-theo', 'brianna-caleb') and destination.exists() and destination.read_text().startswith('<!-- Individually designed wedding story.'):
             story = destination.read_text()
             if any(v['drive_id'] not in story for v in record['videos']):
-                raise ValueError('Update the Katharine and Theo story for the new film list.')
+                raise ValueError('Update the custom wedding story for the new film list.')
             continue
         outputs[destination] = couple_page(record, preview)
     # Keep a stable numeric ID for each published page. Do not recycle retired IDs.
