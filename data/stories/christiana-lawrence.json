@@ -6,8 +6,17 @@
     "St. Paul Cathedral"
   ],
   "scenes": [
-    "High above the pews, a round window of red and blue glass sits between two banks of silver organ pipes.",
-    "Lawrence looks across at Christiana. From behind her, all you can see is the fall of her veil and the smile spreading across his face.",
-    "They stand shoulder to shoulder in a quiet corner of the cathedral, facing an image of Our Lady of Guadalupe."
+    {
+      "speaker": "Lawrence",
+      "quote": "I, Lawrence, take you, Christiana, to be my wife."
+    },
+    {
+      "speaker": "Christiana",
+      "quote": "I, Christiana, take you, Lawrence, to be my husband."
+    },
+    {
+      "speaker": "Christiana",
+      "quote": "…to love you and to honor you all the days of my life."
+    }
   ]
 }

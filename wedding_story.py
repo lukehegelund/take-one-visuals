@@ -18,7 +18,7 @@ def render(root, record, preview, cover):
         description += ' at ' + venue
     if city:
         description += ' in ' + city
-    description += '. ' + data['scenes'][0]
+    description += '. Explore the wedding collection and read excerpts from the day.'
     videos = record['videos']
     links = []
     for index, v in enumerate(videos):
@@ -33,9 +33,14 @@ def render(root, record, preview, cover):
         for ext in ('mp4', 'jpg'):
             if not (root / 'weddings' / slug / 'story' / f'{i}.{ext}').is_file():
                 raise ValueError(f'Missing {slug} scene {i}.{ext}')
+        if not isinstance(caption, dict) or not all(
+            isinstance(caption.get(field), str) and caption[field].strip()
+            for field in ('speaker', 'quote')
+        ):
+            raise ValueError(f'{slug} scene {i} needs an attributed quote')
         scenes.append(f'''<figure class="scene">
 <div class="art" inert aria-hidden="true"><video muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" tabindex="-1" poster="story/{i}.jpg" src="story/{i}.mp4"></video></div>
-<figcaption><span class="folio" aria-hidden="true">{'I'*i}</span>{h(caption)}</figcaption></figure>''')
+<figcaption><span class="folio" aria-hidden="true">{'I'*i}</span><blockquote>“{h(caption['quote'])}”<cite>{h(caption['speaker'])}</cite></blockquote></figcaption></figure>''')
     credits = [('Venue', venue), ('Filmmaking', 'Luke Hegelund · Take One Visuals'), ('Location', city)]
     prompt = 'Getting married at ' + venue + '?' if venue else 'Planning your wedding?'
     explore, area = '/films.html', 'Explore more wedding films'

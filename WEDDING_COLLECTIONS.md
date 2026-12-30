@@ -12,8 +12,11 @@ maintained. Their inline main films are local web renditions. Refresh those
 explicitly when replacing a Drive master.
 
 Select three visually distinct moments from the actual approved film.
-Describe what happens in plain language. Use only exact verified quotations
-for vows. Never invent, paraphrase or put words in a couple’s mouths.
+For each scene use an object with a short verbatim `quote` and a verified
+`speaker`. Listen to the recording. Check the words, context and voice,
+especially with multiple speakers in toasts. Keep source times privately.
+Vary the mood across stories. Let the quotes stand alone without narration.
+Never invent or paraphrase. If the audio is unclear, find a different line.
 Export silent, inline-ready H.264 MP4 loops in `weddings/<slug>/story/`
 as 1.mp4, 2.mp4 and 3.mp4. Trim off transitions, blend the end into the
 opening and inspect the wrap. Extract each matching JPEG from the first

@@ -6,8 +6,17 @@
     "at Moose Creek Lodge"
   ],
   "scenes": [
-    "The path up to Moose Creek Lodge curves around a big stone wall. Fir branches brush the edge of the porch.",
-    "Kylie looks down at the pages in her hands. Over Seth’s shoulder, the hills have nearly disappeared into the gray sky.",
-    "On the wet terrace, they fit under one clear umbrella. Seth lifts their hands and Kylie turns, her dress brushing the stone."
+    {
+      "speaker": "Seth",
+      "quote": "Reading through my journal, I hadn’t realized how much I had prayed for you before we’d ever met."
+    },
+    {
+      "speaker": "Kylie",
+      "quote": "Since I was eight years old, I have prayed for my future husband."
+    },
+    {
+      "speaker": "Kylie",
+      "quote": "Love is not only a feeling, but a choice. And I promise to always wake up and to choose to love you."
+    }
   ]
 }

@@ -6,8 +6,17 @@
     "White Barn Ranch"
   ],
   "scenes": [
-    "A gravel path runs between rows of white chairs. Beyond the wooden arch, an open field stretches all the way to the pines.",
-    "Kelsie tucks her head against Davidson’s chest. A little light comes through the leaves and falls across her veil.",
-    "Inside the barn, the lights are on and the doors are still open. Davidson turns Kelsie under his arm, right in front of their guests."
+    {
+      "speaker": "Davidson",
+      "quote": "I never could have imagined when we met how much you and all of the kids would mean to me."
+    },
+    {
+      "speaker": "Kelsie",
+      "quote": "God kept showing me green light after green light…"
+    },
+    {
+      "speaker": "Davidson",
+      "quote": "I vow to spend the rest of my life getting to know you more each day as we grow old together."
+    }
   ]
 }

@@ -6,8 +6,17 @@
     "in the pines"
   ],
   "scenes": [
-    "Between the trunks of the pines, Gabby opens her arms wide as she comes up to Rob, white flowers spilling over her hand.",
-    "They stand in the sun at the edge of the woods. Both bend their heads to watch as Gabby takes Rob’s hand.",
-    "There’s room for a turn out in the tall grass. Rob raises his arm and Gabby’s skirt sweeps out around her."
+    {
+      "speaker": "Rob",
+      "quote": "…and to always cherish the family we have, and the family we will build, and of course, the dogs."
+    },
+    {
+      "speaker": "Rob",
+      "quote": "You are my world, my comfort, my home base."
+    },
+    {
+      "speaker": "Gabby",
+      "quote": "I am eternally grateful for all that you have done for me and being not only my first love, but my forever love."
+    }
   ]
 }

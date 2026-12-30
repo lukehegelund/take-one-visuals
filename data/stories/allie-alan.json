@@ -6,8 +6,17 @@
     "in September"
   ],
   "scenes": [
-    "The bridesmaids lift their bouquets over Allie’s head. For a second she’s standing under a whole canopy of sunflowers.",
-    "A narrow band of sunlight falls across Alan’s dress blues and lights up the edge of Allie’s veil.",
-    "On the walk back up the aisle, Allie has her bouquet in one hand and Alan’s hand in the other."
+    {
+      "speaker": "Alan",
+      "quote": "A day that seemed ordinary until I laid my eyes upon you. And the room instantly felt brighter."
+    },
+    {
+      "speaker": "Allie",
+      "quote": "While working on the wheelchair van and getting to spend time with you, you quickly became not just a colleague, but a cherished friend."
+    },
+    {
+      "speaker": "Alan",
+      "quote": "With every passing moment shared, my love for you has grown deeper than I ever imagined possible."
+    }
   ]
 }

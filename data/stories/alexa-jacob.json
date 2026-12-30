@@ -6,8 +6,17 @@
     "in the gardens"
   ],
   "scenes": [
-    "A long strip of green leads through the flower beds at Manito Park. At the far end, a curve of white columns catches the light.",
-    "Alexa’s dark veil falls down the back of her black dress. Across from her, Jacob can’t stop smiling.",
-    "As they dance between the flower beds, Alexa leans back into Jacob’s arm. The sun shines through the roof of the little white gazebo."
+    {
+      "speaker": "Alexa",
+      "quote": "And I accidentally told you that I loved you on our second date."
+    },
+    {
+      "speaker": "Alexa",
+      "quote": "And it was mortifying, and I was so sure you’d never talk to me again. But you did."
+    },
+    {
+      "speaker": "Jacob",
+      "quote": "…but I knew I loved you on the first."
+    }
   ]
 }

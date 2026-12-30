@@ -6,8 +6,17 @@
     "of the windows"
   ],
   "scenes": [
-    "Dan walks down the aisle in a black bow tie, a single white flower tucked into his lapel.",
-    "Gretchen’s veil catches the light from the tall windows. She looks straight at Dan and breaks into a smile.",
-    "Dan draws her close. Beyond his shoulder, a bridesmaid watches from the window with her flowers gathered at her waist."
+    {
+      "speaker": "Dan",
+      "quote": "I promise to love you with all my heart."
+    },
+    {
+      "speaker": "Dan",
+      "quote": "Is it hot in here?"
+    },
+    {
+      "speaker": "Gretchen",
+      "quote": "I promise to treasure you forever and always."
+    }
   ]
 }

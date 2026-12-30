@@ -6,8 +6,17 @@
     "the lawn"
   ],
   "scenes": [
-    "From above, the buildings look small in all that green. A row of white umbrellas runs along the edge of the lawn.",
-    "At the front of the aisle, Rachel reaches for Ryan’s hand. Just behind her, the bridesmaids in pale blue are smiling.",
-    "Later, with the field all to themselves, Ryan scoops her up. You can just see the last bit of pink in the sky over her shoulder."
+    {
+      "speaker": "Rachel",
+      "quote": "If you remember, exactly two years and three days ago, I received the first message you sent to me…"
+    },
+    {
+      "speaker": "Rachel",
+      "quote": "And it read, ‘I’d say God bless you, but it’s clear He already has.’ Winky face."
+    },
+    {
+      "speaker": "Ryan",
+      "quote": "I look forward to laughing at dumb jokes with you, enjoying lots of ice cream and building a family together."
+    }
   ]
 }

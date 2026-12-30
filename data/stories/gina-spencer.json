@@ -6,8 +6,17 @@
     "by the tall windows"
   ],
   "scenes": [
-    "Spencer holds still for one last adjustment to his tie, then tips his chin up and grins.",
-    "Tiny lights shine through the folds of a gold curtain. Gina reads from a little book while Spencer waits with his own in hand.",
-    "By their first dance, the tables are full. Daylight from the pointed windows makes a bright path across the wooden floor."
+    {
+      "speaker": "Gina",
+      "quote": "I’ll never forget our first date at the Cedars, when I saw you pull up on your motorcycle…"
+    },
+    {
+      "speaker": "Gina",
+      "quote": "…wearing your leather jacket and holding the most beautiful bouquet of red roses I’d ever seen."
+    },
+    {
+      "speaker": "Gina",
+      "quote": "My heart completely melted."
+    }
   ]
 }

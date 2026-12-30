@@ -6,8 +6,17 @@
     "on the hills"
   ],
   "scenes": [
-    "A narrow trail cuts across the brown grass of the Saltese Uplands, winding out of sight in a fold of the hills.",
-    "Matt and Alisia stand face to face on the slope. Between them, she holds a small bouquet the color of lilacs.",
-    "Back among the trees, Alisia lifts their joined hands. This time it’s Matt who ducks underneath."
+    {
+      "speaker": "Matt",
+      "quote": "You’ve shown me so much in what feels like so little time already."
+    },
+    {
+      "speaker": "Matt",
+      "quote": "With you, I feel totally understood, cared for, and thought about."
+    },
+    {
+      "speaker": "Alisia",
+      "quote": "From the moment we met, you appreciated and saw the beauty in me that I couldn’t see in myself."
+    }
   ]
 }

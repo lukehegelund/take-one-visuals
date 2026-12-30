@@ -6,8 +6,17 @@
     "to the dance floor"
   ],
   "scenes": [
-    "Anna stands just inside the shade of a tree, a handful of deep red flowers against her dress. Behind her, the field is all gold.",
-    "Beneath an arch strung with flowers, Spencer takes Anna’s hands. The women beside her wear the same deep red as her bouquet.",
-    "Later, the doors stand wide open as Anna and Spencer dance. Their guests have made a circle right up to the edge of the rug."
+    {
+      "speaker": "Spencer",
+      "quote": "There’s so much I love about you. Your care for me and others, your inner strength that you almost never give yourself credit for…"
+    },
+    {
+      "speaker": "Spencer",
+      "quote": "I promise to never keep score, to never give up, to never lose hope in us."
+    },
+    {
+      "speaker": "Anna",
+      "quote": "I vow to pray with you and for you, and I vow to pursue and follow Jesus with you no matter what."
+    }
   ]
 }

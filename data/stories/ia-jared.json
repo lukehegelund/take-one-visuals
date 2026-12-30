@@ -6,8 +6,17 @@
     "at Camden Ranch"
   ],
   "scenes": [
-    "White chairs line the path to the gazebo at Camden Ranch. Little bunches of flowers mark the end of each row.",
-    "Jared is facing the trees when Ia reaches out and rests her hand on his shoulder. He turns to see her.",
-    "By evening, the sky behind them has gone pale pink. Ia wraps her arms around Jared’s neck and leans in."
+    {
+      "speaker": "Ia",
+      "quote": "The moment I knew I was falling in love with you was when you were willing to get onto the roller coaster…"
+    },
+    {
+      "speaker": "Ia",
+      "quote": "…and you proceeded to scream your head out while I was screaming in joy."
+    },
+    {
+      "speaker": "Jared",
+      "quote": "I can’t wait to start our family and begin our next chapters."
+    }
   ]
 }

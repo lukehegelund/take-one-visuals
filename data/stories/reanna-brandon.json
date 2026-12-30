@@ -6,8 +6,17 @@
     "at Twinlow"
   ],
   "scenes": [
-    "The lake sparkles just behind Reanna and Brandon. When he leans in to kiss her, her veil lifts away from her shoulders.",
-    "Under the tent, a bridesmaid reads from her phone. Reanna looks up at her from the table and smiles.",
-    "After dark their friends crowd in on both sides. Strands of gold tinsel catch the light as Reanna and Brandon make their way through."
+    {
+      "speaker": "Reanna’s younger sister",
+      "quote": "I was a little skeptical at first when she told me about their first date."
+    },
+    {
+      "speaker": "Reanna’s younger sister",
+      "quote": "But the more she talked about him, the more I saw her eyes light up."
+    },
+    {
+      "speaker": "Reanna’s sister",
+      "quote": "I know you will be there for each other no matter what."
+    }
   ]
 }

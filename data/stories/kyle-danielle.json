@@ -6,8 +6,17 @@
     "in the pines"
   ],
   "scenes": [
-    "From behind Danielle, you can see Kyle looking down at the pages in his hands. A fold of white fabric frames the two of them.",
-    "When it’s Danielle’s turn, Kyle glances out toward their guests with a grin that takes up his whole face.",
-    "Out on the path through the pines, Danielle lets her bouquet hang by her side and tips her face up for a kiss."
+    {
+      "speaker": "Kyle",
+      "quote": "Danielle, that smile…"
+    },
+    {
+      "speaker": "Kyle",
+      "quote": "I see it when you incorrectly tell me that your gray shirt is blue. You’re so wrong."
+    },
+    {
+      "speaker": "Danielle’s daughter",
+      "quote": "I am so happy to see you happy and finally have your spark."
+    }
   ]
 }
