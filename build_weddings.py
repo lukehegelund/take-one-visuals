@@ -147,11 +147,12 @@ def couple_page(record, preview=False):
     return shell(record['names'] + ' | Wedding Films', f'The wedding films of {record["names"]}{dated}. Watch their wedding film collection.', f'/weddings/{record["slug"]}/', content, preview, thumbnail_path(record))
 
 
-def archive_page(records, preview=False):
+def archive_page(records, preview=False, titles=None):
     cards = []
     for record in records:
+        cover = (titles or {}).get(record['slug'], thumbnail_path(record))
         cards.append(f'''<article class="archive-item" data-search="{esc(record['names'].casefold() + ' ' + date_label(record['date']).casefold())}"><a class="wedding-card" href="/weddings/{record['slug']}/">
-<div class="archive-cover"><img src="{thumbnail_path(record)}" alt="{esc(record['names'])}: {esc(record['videos'][0]['title'])}" width="1000" height="563" loading="lazy" decoding="async"><span class="cover-label"><span>{len(record['videos'])} {'film' if len(record['videos']) == 1 else 'films'}</span><span>View collection ↗</span></span></div>
+<div class="archive-cover"><img src="{cover}" alt="{esc(record['names'])}: {esc(record['videos'][0]['title'])}" width="1000" height="563" loading="lazy" decoding="async"><span class="cover-label"><span>{len(record['videos'])} {'film' if len(record['videos']) == 1 else 'films'}</span><span>View collection ↗</span></span></div>
 <h2>{esc(record['names'])}</h2>{'<p>' + date_markup(record['date']) + '</p>' if record['date'] else ''}</a></article>''')
     content = f'''<header class="archive-header"><p class="eyebrow">The wedding archive</p><h1>Every story has a home.</h1><p>A place to return to the day. Find a couple and explore their wedding film collection.</p></header>
 <div class="archive-controls"><div class="archive-search"><label for="wedding-search">Find a couple</label><input id="wedding-search" type="search" placeholder="Search names or year" autocomplete="off"></div><p class="archive-count" id="archive-count" aria-live="polite">{len(records)} {'wedding' if len(records) == 1 else 'weddings'}</p></div>
@@ -168,7 +169,22 @@ def build(root=ROOT, preview=False, check=False):
         records.append(record)
     records.sort(key=lambda r: (r['date'] or '', r['slug']), reverse=True)
     included = [r for r in records if preview or r['status'] == 'published']
-    outputs = {root / 'weddings/index.html': archive_page(included, preview)}
+    titles = {}
+    manifest = root / 'data/wedding-titles.json'
+    if manifest.exists():
+        choices = json.loads(manifest.read_text())
+        for r in included:
+            slug = r['slug']
+            if slug not in choices:
+                continue
+            if choices[slug] not in {v['id'] for v in r['videos']}:
+                raise ValueError(f'Invalid collection title selection for {slug}')
+            for video in r['videos']:
+                image = root / 'images/weddings/titles' / slug / (video['id'] + '.jpg')
+                if not image.is_file():
+                    raise ValueError(f'Missing titled film thumbnail: {image}')
+            titles[slug] = f'/images/weddings/titles/{slug}/{choices[slug]}.jpg'
+    outputs = {root / 'weddings/index.html': archive_page(included, preview, titles)}
     for record in included:
         destination = root / 'weddings' / record['slug'] / 'index.html'
         # Preserve the approved custom story when rebuilding the collection index.
@@ -180,7 +196,7 @@ def build(root=ROOT, preview=False, check=False):
         story_file = root / 'data/stories' / (record['slug'] + '.json')
         if story_file.is_file():
             from wedding_story import render
-            outputs[destination] = render(root, record, preview, thumbnail_path(record))
+            outputs[destination] = render(root, record, preview, titles.get(record['slug'], thumbnail_path(record)))
         else:
             outputs[destination] = couple_page(record, preview)
     # Keep a stable numeric ID for each published page. Do not recycle retired IDs.

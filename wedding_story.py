@@ -23,7 +23,9 @@ def render(root, record, preview, cover):
     links = []
     for index, v in enumerate(videos):
         label = h(record['names'] + ' · ' + v['title'])
-        links.append(f'''<a href="#{h(v['id'])}" data-film="{h(v['id'])}" data-drive="{h(v['drive_id'])}" data-format="{h(v['format'])}" data-label="{label}" aria-current="{str(index==0).lower()}" aria-controls="screen"><small>{index+1:02}</small> {h(v['title'])}<i></i></a>''')
+        path = f"/images/weddings/titles/{slug}/{v['id']}.jpg"
+        image = f'<img src="{path}" alt="" loading="lazy" width="320" height="180">' if (root / path[1:]).is_file() else ''
+        links.append(f'''<a href="#{h(v['id'])}" data-film="{h(v['id'])}" data-drive="{h(v['drive_id'])}" data-format="{h(v['format'])}" data-label="{label}" aria-current="{str(index==0).lower()}" aria-controls="screen">{image}<span class="film-title">{h(v['title'])}</span></a>''')
     if len(data['scenes']) != 3:
         raise ValueError(f'{slug} needs three scenes')
     scenes = []
@@ -53,7 +55,7 @@ def render(root, record, preview, cover):
         title=h(title), description=h(description), canonical=f'https://takeonevisuals.com/weddings/{slug}/',
         cover='https://takeonevisuals.com'+cover, where=h(where or videos[0]['title']),
         names=h(record['names']).replace('&amp;', '<em>&amp;</em>'), date=stamp, initial=h(videos[0]['drive_id']),
-        first=h(record['names']+' · '+videos[0]['title']), columns=columns, mobile=min(2,count),
+        first=h(record['names']+' · '+videos[0]['title']), slots=(3 if count in (3,6,9) or count>9 else min(count,2)), columns=columns, mobile=min(2,count),
         links='\n'.join(links), heading=h(data['heading'][0]), sub=h(data['heading'][1]),
         scenes='\n'.join(scenes), prompt=h(prompt), explore=explore, area=h(area),
         credits=''.join(f'<div><dt>{key}</dt><dd>{h(value)}</dd></div>' for key,value in credits if value))

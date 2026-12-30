@@ -174,3 +174,19 @@ need confirmed couple names. Do not guess their identities. Excluded raw
 footage, superseded edits, photos, and unrelated commercial/family uploads.
 Moriah & Dane includes their latest wedding film and nine delivered video
 messages. Video book versions are labeled separately.
+
+## Titled film thumbnails
+
+Use a flattering still from each film with soft blur, centered white serif
+lettering and enough contrast at phone size. The lead image uses the couple's
+names. Additional images identify the film or message number. Match the
+existing cards in images/weddings/titles/<slug>/<film-id>.jpg. Use 16:9,
+1200×675 for the archive and 720×405 for alternate films. Keep each URL
+public, unique and stable. data/wedding-titles.json selects the archive
+and sharing image independently of playback order. Keep original curated
+covers as fallbacks. For a new couple, add the mapping and every thumbnail
+together. Recheck the two manually maintained pages separately.
+
+These cards belong in the archive and individual film choices. Keep the
+inline player directly operable. Never use a titled or blurred poster for
+a silent story loop. Those posters must match the decoded first frame.

@@ -1,0 +1,42 @@
+/* The film player stays directly operable. The stills are the selectors. */
+.choices.film-collection {
+  display: grid;
+  grid-template-columns:repeat(var(--slots,2),minmax(0,1fr));
+  column-gap:clamp(12px,2vw,24px);
+  row-gap:0;
+  margin-top:4px;
+}
+.choices.film-collection a{
+  display:flex;
+  justify-content:flex-start;
+  text-align:left;
+  align-items:center;
+  gap:clamp(10px,1.15vw,16px);
+  padding:16px 0;
+  line-height:1.15;
+  font-size:clamp(17px,1.6vw,21px);
+}
+.choices.film-collection img{
+  width:min(46%,182px);
+  height:auto;
+  aspect-ratio:16/9;
+  flex:none;
+  border-radius:3px;
+  object-fit:cover;
+  transition:filter .25s ease;
+}
+.choices.film-collection a:hover img{filter:brightness(1.12)}
+.choices.film-collection a[aria-current=true] img{outline:1px solid #a78d67;outline-offset:3px}
+.choices.film-collection a[aria-current=true]{border-bottom-color:#796344}
+.choices.film-collection a:only-child{grid-column:1/-1}
+@media(max-width:1000px){
+  .choices.film-collection{grid-template-columns:repeat(min(2,var(--slots,2)),minmax(0,1fr))}
+}
+@media(max-width:660px){
+  .choices.film-collection a{flex-direction:column;text-align:center;font-size:clamp(15px,4.4vw,18px);gap:9px;padding:14px 0 11px}
+  .choices.film-collection a img{width:100%}
+  .choices.film-collection a:only-child{flex-direction:row;text-align:left;gap:16px}
+  .choices.film-collection a:only-child img{width:42%}
+  .choices.film-collection:has(a:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+  .choices.film-collection:has(a:nth-child(3):last-child) a{font-size:clamp(14px,3.9vw,17px)}
+}

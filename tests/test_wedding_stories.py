@@ -6,6 +6,19 @@ from wedding_story import render
 
 
 class WeddingStories(unittest.TestCase):
+    def test_titled_collection_images(self):
+        titles = json.loads((site.ROOT / 'data/wedding-titles.json').read_text())
+        for slug, film in titles.items():
+            data = json.loads((site.ROOT / 'data/weddings' / (slug + '.json')).read_text())
+            if data['status'] != 'published':
+                continue
+            page = (site.ROOT / 'weddings' / slug / 'index.html').read_text()
+            self.assertIn(f'/images/weddings/titles/{slug}/{film}.jpg', page)
+            for video in data['videos']:
+                url = f"/images/weddings/titles/{slug}/{video['id']}.jpg"
+                self.assertIn(f'src="{url}"', page)
+                self.assertTrue((site.ROOT / url[1:]).is_file())
+
     def test_published_stories(self):
         for path in (site.ROOT / 'data/stories').glob('*.json'):
             with self.subTest(slug=path.stem):
