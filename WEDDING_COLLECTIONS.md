@@ -1,7 +1,28 @@
 # Wedding collections
 
-This is the first design iteration, starting with Rachel and Ryan. The reusable
-personal template will be made after Luke finishes fine-tuning this page.
+## Combined wedding stories
+
+Keep one canonical URL per couple. Start with the PA Supabase procedure
+`TOV wedding collections — authoring and publishing`. Keep each gallery
+record in `data/weddings`. Add `data/stories/<slug>.json` with a verified venue
+and location (empty if unknown), a two-part heading and three short scenes.
+See `ia-jared.json`. The renderer is `wedding_story.py` with
+`templates/wedding-story.html`. Blackwell and Belle Gardens remain individually
+maintained. Their inline main films are local web renditions. Refresh those
+explicitly when replacing a Drive master.
+
+Select three visually distinct moments from the actual approved film.
+Describe what happens in plain language. Use only exact verified quotations
+for vows. Never invent, paraphrase or put words in a couple’s mouths.
+Export silent, inline-ready H.264 MP4 loops in `weddings/<slug>/story/`
+as 1.mp4, 2.mp4 and 3.mp4. Trim off transitions, blend the end into the
+opening and inspect the wrap. Extract each matching JPEG from the first
+decoded frame of the final loop. If replacing media, version the URLs to
+avoid old cached stills. Keep motion noninteractive and captions visible.
+Wait for playback before fading up and pause outgoing clips immediately.
+Check reduced motion, cold starts, narrow and landscape phones and desktop.
+Test every hash and portrait film. Withdraw story media as well as the page
+when removing a publication. Avoid committing unapproved drafts.
 
 The top Films menu and all-films links now open `/weddings/`; the original
 `films.html` portfolio is available as Highlights from collection navigation.
@@ -25,7 +46,7 @@ for hiding video file URLs from viewers.
 ## Architecture
 
 - Google Drive owns the original videos. The page streams Drive's `/preview`
-  player directly, with one active iframe. No video downloads, copies, API keys,
+  player directly, with one active iframe. No private files, API keys,
   or Supabase credentials are shipped to visitors.
 - Selected covers are stored at `images/weddings/covers/<slug>.jpg` and used
   by archive cards and couple-page social previews. Each record keeps its cover
@@ -36,7 +57,7 @@ for hiding video file URLs from viewers.
   `tov-wedding-gallery`. Its checked-in copy is `data/weddings/<slug>.json`.
 - `build_weddings.py` validates those records and generates `/weddings/` and
   `/weddings/<slug>/index.html`. Shared `weddings.css` and `weddings.js` control
-  every couple's layout. A new couple requires data, not new page code.
+  the archive and fallback layout. A new couple requires data, not new page code.
 - The archive searches names/date and reveals 24 cards at a time. It loads no
   video players. Each couple loads only its own seven (or other number of) film
   metadata records. Tested with 350 collections.
@@ -118,7 +139,7 @@ the same record export/build flow without exposing private business records.
 
 The first `videos` entry opens by default. A separately chosen `cover` is stable
 even when more films are delivered or their order changes. Luke requested
-flattering, deliberately selected covers on September 10, 2026. All 19 current
+flattering, deliberately selected covers on September 10, 2026. All 19 original
 collections have selected covers: 14 existing YouTube designs, four stills from
 local or media-library copies, and one frame captured from the Drive player.
 

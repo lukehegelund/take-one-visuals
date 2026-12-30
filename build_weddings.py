@@ -177,7 +177,12 @@ def build(root=ROOT, preview=False, check=False):
             if any(v['drive_id'] not in story for v in record['videos']):
                 raise ValueError('Update the custom wedding story for the new film list.')
             continue
-        outputs[destination] = couple_page(record, preview)
+        story_file = root / 'data/stories' / (record['slug'] + '.json')
+        if story_file.is_file():
+            from wedding_story import render
+            outputs[destination] = render(root, record, preview, thumbnail_path(record))
+        else:
+            outputs[destination] = couple_page(record, preview)
     # Keep a stable numeric ID for each published page. Do not recycle retired IDs.
     tracker = root / 'site-counts.js'
     if tracker.exists() and not preview:
