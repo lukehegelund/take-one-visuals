@@ -1,25 +1,237 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://takeonevisuals.com/weddings/</loc></url>
-  <url><loc>https://takeonevisuals.com/weddings/krysta-dylan/</loc></url>
-  <url><loc>https://takeonevisuals.com/weddings/katharine-theo/</loc></url>
-  <url><loc>https://takeonevisuals.com/weddings/christiana-lawrence/</loc></url>
-  <url><loc>https://takeonevisuals.com/weddings/kyle-danielle/</loc></url>
-  <url><loc>https://takeonevisuals.com/weddings/rachel-ryan/</loc></url>
-  <url><loc>https://takeonevisuals.com/weddings/gina-spencer/</loc></url>
-  <url><loc>https://takeonevisuals.com/weddings/allie-alan/</loc></url>
-  <url><loc>https://takeonevisuals.com/weddings/alexa-jacob/</loc></url>
-  <url><loc>https://takeonevisuals.com/weddings/matt-alisia/</loc></url>
-  <url><loc>https://takeonevisuals.com/weddings/violet-devin/</loc></url>
-  <url><loc>https://takeonevisuals.com/weddings/ia-jared/</loc></url>
-  <url><loc>https://takeonevisuals.com/weddings/moriah-dane/</loc></url>
-  <url><loc>https://takeonevisuals.com/weddings/brie-jeff/</loc></url>
-  <url><loc>https://takeonevisuals.com/weddings/kylie-seth/</loc></url>
-  <url><loc>https://takeonevisuals.com/weddings/brianna-caleb/</loc></url>
-  <url><loc>https://takeonevisuals.com/weddings/gabby-rob/</loc></url>
-  <url><loc>https://takeonevisuals.com/weddings/kelsie-davidson/</loc></url>
-  <url><loc>https://takeonevisuals.com/weddings/reanna-brandon/</loc></url>
-  <url><loc>https://takeonevisuals.com/weddings/gretchen-dan/</loc></url>
-  <url><loc>https://takeonevisuals.com/weddings/anna-spencer/</loc></url>
-  <url><loc>https://takeonevisuals.com/weddings/alina-justin/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url>
+    <loc>https://takeonevisuals.com/weddings/</loc>
+  </url>
+  <url>
+    <loc>https://takeonevisuals.com/weddings/krysta-dylan/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://takeonevisuals.com/images/weddings/titles/krysta-dylan/highlight.jpg</video:thumbnail_loc>
+      <video:title>Krysta &amp; Dylan — Wedding Highlight · Smasne Cellars</video:title>
+      <video:description>Watch Krysta and Dylan’s wedding film at Smasne Cellars in Prosser, Washington. In the barrel room at Smasne Cellars, there’s just enough time to straighten Dylan’s jacket before he heads outside.</video:description>
+      <video:player_loc>https://drive.google.com/file/d/1CDCIA-W6J7CwnKqlL2hCenJh0sW2vM-K/preview</video:player_loc>
+      <video:duration>225</video:duration>
+      <video:publication_date>2026-10-10T05:46:43Z</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://takeonevisuals.com/weddings/katharine-theo/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://takeonevisuals.com/images/weddings/titles/katharine-theo/highlight.jpg</video:thumbnail_loc>
+      <video:title>Katharine &amp; Theo — Wedding Highlight · The Blackwell Boutique Hotel</video:title>
+      <video:description>Watch Katharine and Theo’s wedding highlight and full ceremony at the Blackwell Boutique Hotel in Coeur d’Alene, Idaho, filmed by Luke Hegelund of Take One Visuals.</video:description>
+      <video:content_loc>https://takeonevisuals.com/weddings/katharine-theo/media/film.mp4</video:content_loc>
+      <video:duration>213</video:duration>
+      <video:publication_date>2026-11-10T15:07:46Z</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://takeonevisuals.com/weddings/christiana-lawrence/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://takeonevisuals.com/images/weddings/titles/christiana-lawrence/ceremony.jpg</video:thumbnail_loc>
+      <video:title>Christiana &amp; Lawrence — Wedding Ceremony · St. Paul Cathedral</video:title>
+      <video:description>Watch Christiana and Lawrence’s wedding film at St. Paul Cathedral in Yakima, Washington. High above the pews, a round window of red and blue glass sits between two banks of silver organ pipes.</video:description>
+      <video:player_loc>https://drive.google.com/file/d/1C8KLEZi0EAe-OJtn53EZWgyNDF0Phfdp/preview</video:player_loc>
+      <video:duration>5033</video:duration>
+      <video:publication_date>2026-09-11T05:04:56Z</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://takeonevisuals.com/weddings/kyle-danielle/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://takeonevisuals.com/images/weddings/titles/kyle-danielle/family-film.jpg</video:thumbnail_loc>
+      <video:title>Kyle &amp; Danielle — Family Film</video:title>
+      <video:description>Watch Kyle and Danielle’s wedding film. From behind Danielle, you can see Kyle looking down at the pages in his hands. A fold of white fabric frames the two of them.</video:description>
+      <video:player_loc>https://drive.google.com/file/d/1H3az13WAuYm3cIvkLXObTJu7YrlEKdlu/preview</video:player_loc>
+      <video:duration>502</video:duration>
+      <video:publication_date>2026-12-29T19:16:35Z</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://takeonevisuals.com/weddings/rachel-ryan/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://takeonevisuals.com/images/weddings/titles/rachel-ryan/highlight.jpg</video:thumbnail_loc>
+      <video:title>Rachel &amp; Ryan — Wedding Highlight</video:title>
+      <video:description>Watch Rachel and Ryan’s wedding film. From above, the buildings look small in all that green. A row of white umbrellas runs along the edge of the lawn.</video:description>
+      <video:player_loc>https://drive.google.com/file/d/11QAv_Vr43Wl7EDPNHoV-ge37iq-GOBhD/preview</video:player_loc>
+      <video:duration>280</video:duration>
+      <video:publication_date>2026-09-11T00:17:56Z</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://takeonevisuals.com/weddings/gina-spencer/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://takeonevisuals.com/images/weddings/titles/gina-spencer/wedding-film.jpg</video:thumbnail_loc>
+      <video:title>Gina &amp; Spencer — Wedding Film</video:title>
+      <video:description>Watch Gina and Spencer’s wedding film. Spencer holds still for one last adjustment to his tie, then tips his chin up and grins.</video:description>
+      <video:player_loc>https://drive.google.com/file/d/1XAiDoBITGRX3r5W6bvEwaQ1myxU9j-rD/preview</video:player_loc>
+      <video:duration>343</video:duration>
+      <video:publication_date>2026-09-11T05:04:56Z</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://takeonevisuals.com/weddings/allie-alan/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://takeonevisuals.com/images/weddings/titles/allie-alan/wedding-film.jpg</video:thumbnail_loc>
+      <video:title>Allie &amp; Alan — Wedding Film · Spokane, Washington</video:title>
+      <video:description>Watch Allie and Alan’s wedding film in Spokane, Washington. The bridesmaids lift their bouquets over Allie’s head. For a second she’s standing under a whole canopy of sunflowers.</video:description>
+      <video:player_loc>https://drive.google.com/file/d/1qbbFXmYRmIfwuzX9JNvaHDeGaGRoVTvc/preview</video:player_loc>
+      <video:duration>421</video:duration>
+      <video:publication_date>2026-09-11T00:50:48Z</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://takeonevisuals.com/weddings/alexa-jacob/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://takeonevisuals.com/images/weddings/titles/alexa-jacob/wedding-film.jpg</video:thumbnail_loc>
+      <video:title>Alexa &amp; Jacob — Wedding Film · Manito Park</video:title>
+      <video:description>Watch Alexa and Jacob’s wedding film at Manito Park in Spokane, Washington. A long strip of green leads through the flower beds at Manito Park. At the far end, a curve of white columns catches the light.</video:description>
+      <video:player_loc>https://drive.google.com/file/d/1fmMVqqIqKRVNlNx3QMsFvhyNioe9zU0p/preview</video:player_loc>
+      <video:duration>433</video:duration>
+      <video:publication_date>2026-09-11T00:50:48Z</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://takeonevisuals.com/weddings/matt-alisia/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://takeonevisuals.com/images/weddings/titles/matt-alisia/wedding-film.jpg</video:thumbnail_loc>
+      <video:title>Matt &amp; Alisia — Wedding Film · Saltese Uplands</video:title>
+      <video:description>Watch Matt and Alisia’s wedding film at Saltese Uplands. A narrow trail cuts across the brown grass of the Saltese Uplands, winding out of sight in a fold of the hills.</video:description>
+      <video:player_loc>https://drive.google.com/file/d/12Rz6sbNWV-mxeSh0WOx8LgVkkdOX9_dZ/preview</video:player_loc>
+      <video:duration>357</video:duration>
+      <video:publication_date>2026-09-11T05:04:56Z</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://takeonevisuals.com/weddings/violet-devin/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://takeonevisuals.com/images/weddings/titles/violet-devin/wedding-film.jpg</video:thumbnail_loc>
+      <video:title>Violet &amp; Devin — Wedding Film · Coeur d’Alene, Idaho</video:title>
+      <video:description>Watch Violet and Devin’s wedding film in Coeur d’Alene, Idaho. Chandeliers hang at different heights above the aisle. The little glass drops catch the light one by one.</video:description>
+      <video:player_loc>https://drive.google.com/file/d/1UHPmVnf4jI6uhHYzlnZDq6CJnPwoWLVJ/preview</video:player_loc>
+      <video:duration>116</video:duration>
+      <video:publication_date>2026-09-11T05:04:56Z</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://takeonevisuals.com/weddings/ia-jared/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://takeonevisuals.com/images/weddings/titles/ia-jared/highlight.jpg</video:thumbnail_loc>
+      <video:title>Ia &amp; Jared — Wedding Highlight · Camden Ranch</video:title>
+      <video:description>Watch Ia and Jared’s wedding film at Camden Ranch in Elk, Washington. White chairs line the path to the gazebo at Camden Ranch. Little bunches of flowers mark the end of each row.</video:description>
+      <video:player_loc>https://drive.google.com/file/d/17mocjax8KSNHQg8pei9VqGxMxy1q0Iuq/preview</video:player_loc>
+      <video:duration>98</video:duration>
+      <video:publication_date>2026-09-11T00:50:48Z</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://takeonevisuals.com/weddings/moriah-dane/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://takeonevisuals.com/images/weddings/titles/moriah-dane/wedding-film.jpg</video:thumbnail_loc>
+      <video:title>Moriah &amp; Dane — Wedding Film · The Wild Rabbit</video:title>
+      <video:description>Watch Moriah and Dane’s wedding film at The Wild Rabbit in Clayton, Washington. At the edge of the woods, an old pickup sits nose-deep in yellow flowers. A wooden sign points the way to the bar and dinner.</video:description>
+      <video:player_loc>https://drive.google.com/file/d/1HU5LMYCpR-PsfsdDl4F7iLaX-TJrGq8R/preview</video:player_loc>
+      <video:duration>647</video:duration>
+      <video:publication_date>2026-09-11T05:04:56Z</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://takeonevisuals.com/weddings/brie-jeff/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://takeonevisuals.com/images/weddings/titles/brie-jeff/wedding-film.jpg</video:thumbnail_loc>
+      <video:title>Brie &amp; Jeff — Wedding Film · The Glasshouse on Monroe</video:title>
+      <video:description>Watch Brie and Jeff’s wedding film at The Glasshouse on Monroe in Colbert, Washington. You almost have to look twice to spot Brie and Jeff among the wildflowers. The little white blooms come right up around their shoulders.</video:description>
+      <video:player_loc>https://drive.google.com/file/d/1jYDX43dEIUD06NIBE_u0S7v2I8rcAO6c/preview</video:player_loc>
+      <video:duration>887</video:duration>
+      <video:publication_date>2026-09-11T05:04:56Z</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://takeonevisuals.com/weddings/kylie-seth/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://takeonevisuals.com/images/weddings/titles/kylie-seth/wedding-film.jpg</video:thumbnail_loc>
+      <video:title>Kylie &amp; Seth — Wedding Film · Moose Creek Lodge</video:title>
+      <video:description>Watch Kylie and Seth’s wedding film at Moose Creek Lodge. The path up to Moose Creek Lodge curves around a big stone wall. Fir branches brush the edge of the porch.</video:description>
+      <video:player_loc>https://drive.google.com/file/d/19A3SuK-XJnj8aMWkAs43o8c6Dr0pGRSd/preview</video:player_loc>
+      <video:duration>276</video:duration>
+      <video:publication_date>2026-09-11T05:04:56Z</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://takeonevisuals.com/weddings/brianna-caleb/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://takeonevisuals.com/images/weddings/titles/brianna-caleb/wedding-film.jpg</video:thumbnail_loc>
+      <video:title>Brianna &amp; Caleb — Wedding Film · Belle Gardens</video:title>
+      <video:description>Watch Brianna and Caleb’s wedding film and full ceremony at Belle Gardens in Deer Park, Washington, filmed by Luke Hegelund of Take One Visuals.</video:description>
+      <video:content_loc>https://takeonevisuals.com/weddings/brianna-caleb/media/film.mp4</video:content_loc>
+      <video:duration>344</video:duration>
+      <video:publication_date>2026-09-11T05:04:56Z</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://takeonevisuals.com/weddings/gabby-rob/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://takeonevisuals.com/images/weddings/titles/gabby-rob/wedding-film.jpg</video:thumbnail_loc>
+      <video:title>Gabby &amp; Rob — Wedding Film · The Wild Rabbit</video:title>
+      <video:description>Watch Gabby and Rob’s wedding film at The Wild Rabbit in Clayton, Washington. Between the trunks of the pines, Gabby opens her arms wide as she comes up to Rob, white flowers spilling over her hand.</video:description>
+      <video:player_loc>https://drive.google.com/file/d/1-mOItR9Qrm_XszIrxndUcNFL19CJmu4S/preview</video:player_loc>
+      <video:duration>854</video:duration>
+      <video:publication_date>2026-09-11T05:04:56Z</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://takeonevisuals.com/weddings/kelsie-davidson/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://takeonevisuals.com/images/weddings/titles/kelsie-davidson/wedding-film.jpg</video:thumbnail_loc>
+      <video:title>Kelsie &amp; Davidson — Wedding Film · White Barn Ranch</video:title>
+      <video:description>Watch Kelsie and Davidson’s wedding film at White Barn Ranch. A gravel path runs between rows of white chairs. Beyond the wooden arch, an open field stretches all the way to the pines.</video:description>
+      <video:player_loc>https://drive.google.com/file/d/1KCaQntAS8trgBvLaNY9k8zzU19_d2TM9/preview</video:player_loc>
+      <video:duration>633</video:duration>
+      <video:publication_date>2026-09-11T05:04:56Z</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://takeonevisuals.com/weddings/reanna-brandon/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://takeonevisuals.com/images/weddings/titles/reanna-brandon/wedding-film.jpg</video:thumbnail_loc>
+      <video:title>Reanna &amp; Brandon — Wedding Film · Twinlow Camp &amp; Conference Center</video:title>
+      <video:description>Watch Reanna and Brandon’s wedding film at Twinlow Camp &amp; Conference Center in Rathdrum, Idaho. The lake sparkles just behind Reanna and Brandon. When he leans in to kiss her, her veil lifts away from her shoulders.</video:description>
+      <video:player_loc>https://drive.google.com/file/d/1_Q9QwLRKSSoh-HAd3Hxewr2TV3MeW_w5/preview</video:player_loc>
+      <video:duration>854</video:duration>
+      <video:publication_date>2026-09-11T05:04:56Z</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://takeonevisuals.com/weddings/gretchen-dan/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://takeonevisuals.com/images/weddings/titles/gretchen-dan/ceremony.jpg</video:thumbnail_loc>
+      <video:title>Gretchen &amp; Dan — Ceremony</video:title>
+      <video:description>Watch Gretchen and Dan’s wedding film. Dan walks down the aisle in a black bow tie, a single white flower tucked into his lapel.</video:description>
+      <video:player_loc>https://drive.google.com/file/d/1ATLHheO9xfAAJ8-joe0ezEX-u5BUr6AE/preview</video:player_loc>
+      <video:duration>1188</video:duration>
+      <video:publication_date>2026-09-11T05:04:56Z</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://takeonevisuals.com/weddings/anna-spencer/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://takeonevisuals.com/images/weddings/titles/anna-spencer/wedding-film.jpg</video:thumbnail_loc>
+      <video:title>Anna &amp; Spencer — Wedding Film</video:title>
+      <video:description>Watch Anna and Spencer’s wedding film. Anna stands just inside the shade of a tree, a handful of deep red flowers against her dress. Behind her, the field is all gold.</video:description>
+      <video:player_loc>https://drive.google.com/file/d/1a1Ai_54k-kk3AVrqqsusQKd80Ka_mYH0/preview</video:player_loc>
+      <video:duration>1126</video:duration>
+      <video:publication_date>2026-09-11T05:04:56Z</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://takeonevisuals.com/weddings/alina-justin/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://takeonevisuals.com/images/weddings/titles/alina-justin/wedding-film.jpg</video:thumbnail_loc>
+      <video:title>Alina &amp; Justin — Wedding Film</video:title>
+      <video:description>Watch Alina and Justin’s wedding film. Justin leans in close on the wooden bench. Alina doubles over laughing, the lake a wash of blue behind her.</video:description>
+      <video:player_loc>https://drive.google.com/file/d/1p9NJ12B8NqIQkMy0Zh38D8PrTvDlgMB2/preview</video:player_loc>
+      <video:duration>297</video:duration>
+      <video:publication_date>2026-09-11T05:04:56Z</video:publication_date>
+    </video:video>
+  </url>
 </urlset>

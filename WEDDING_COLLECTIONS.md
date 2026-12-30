@@ -190,3 +190,15 @@ together. Recheck the two manually maintained pages separately.
 These cards belong in the archive and individual film choices. Keep the
 inline player directly operable. Never use a titled or blurred poster for
 a silent story loop. Those posters must match the decoded first frame.
+
+## Video search
+
+Record the first public TOV publication timestamp for the lead film in
+data/wedding-publications.json with the supporting release commit, verified
+runtime in seconds and matching film and Drive IDs. Do not use the wedding
+date or a recent build timestamp. Leave an unverified record out until verified.
+build_weddings.py generates one VideoObject per recorded lead film and its
+matching entry in weddings/sitemap.xml. Keep decorative loops out of both.
+Review city links when adding collections. Validate generated files and
+submit updated sitemaps in Search Console. A successful submission does
+not confirm that a page or its video has been indexed.

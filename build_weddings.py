@@ -192,6 +192,7 @@ def build(root=ROOT, preview=False, check=False):
             story = destination.read_text()
             if any(v['drive_id'] not in story for v in record['videos']):
                 raise ValueError('Update the custom wedding story for the new film list.')
+            outputs[destination] = story
             continue
         story_file = root / 'data/stories' / (record['slug'] + '.json')
         if story_file.is_file():
@@ -216,8 +217,8 @@ def build(root=ROOT, preview=False, check=False):
         encoded = json.dumps(pages, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
         outputs[tracker] = source[:match.start(1)] + encoded + source[match.end(1):]
     # A separate sitemap avoids rewriting unrelated pages' modification dates.
-    urls = ['/weddings/'] + [f'/weddings/{r["slug"]}/' for r in included]
-    outputs[root / 'weddings/sitemap.xml'] = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>https://takeonevisuals.com{url}</loc></url>\n' for url in urls) + '</urlset>\n'
+    from wedding_search import add_video_metadata
+    outputs[root / 'weddings/sitemap.xml'] = add_video_metadata(root, included, outputs, preview)
     stale = []
     for path, content in outputs.items():
         if not path.exists() or path.read_text() != content:
